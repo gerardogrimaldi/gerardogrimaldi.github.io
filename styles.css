@@ -164,22 +164,22 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
 
 /* ------------------------------------------------------------ belt */
 
+/* the belt itself spans the whole screen, edge to edge */
 .belt {
   margin: 18px 0 8px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  background: #34386a;
+  border-block: 4px solid #5a52c4;
 }
 
+/* four identical runs; moving by exactly one run (25%) loops seamlessly,
+   and four runs (~3300px) cover even very wide screens */
 .belt-track {
   display: flex;
   width: max-content;
   padding: 10px 0;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 34px, rgba(255, 255, 255, 0.05) 34px 38px),
-    #34386a;
-  border-block: 4px solid #5a52c4;
-  animation: belt 22s linear infinite;
+  background: repeating-linear-gradient(90deg, transparent 0 34px, rgba(255, 255, 255, 0.05) 34px 38px);
+  animation: belt 11s linear infinite;
 }
 
 .belt-run { display: flex; gap: 10px; padding-right: 10px; }
@@ -199,7 +199,7 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
 .c5 { background: var(--c5); }
 .c6 { background: var(--c6); }
 
-@keyframes belt { to { transform: translateX(-50%); } }
+@keyframes belt { to { transform: translateX(-25%); } }
 
 /* ------------------------------------------------------------ projects */
 
