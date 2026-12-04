@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="top">
@@ -152,6 +152,25 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // conveyor belt: add copies of the cube run until it covers the screen plus one run,
+    // then loop by exactly one run's width, so it never ends on any screen size
+    (function () {
+      var track = document.querySelector('.belt-track');
+      if (!track) return;
+      var proto = track.querySelector('.belt-run');
+      function fill() {
+        var run = proto.getBoundingClientRect().width;
+        if (!run) return;
+        var need = Math.ceil(window.innerWidth / run) + 2;
+        while (track.children.length < need) track.appendChild(proto.cloneNode(true));
+        track.style.setProperty('--run', run + 'px');
+        track.style.animationDuration = (run / 75) + 's'; // ~75 px per second
+        track.classList.add('js');
+      }
+      fill();
+      window.addEventListener('resize', fill);
+    })();
   </script>
 </body>
 </html>

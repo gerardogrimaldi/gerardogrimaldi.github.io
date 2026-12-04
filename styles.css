@@ -181,6 +181,9 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
   background: repeating-linear-gradient(90deg, transparent 0 34px, rgba(255, 255, 255, 0.05) 34px 38px);
   animation: belt 11s linear infinite;
 }
+/* with JS: the track is filled to cover any screen and moves by exactly one run */
+.belt-track.js { animation-name: belt-run; }
+@keyframes belt-run { to { transform: translateX(calc(-1 * var(--run, 0px))); } }
 
 .belt-run { display: flex; gap: 10px; padding-right: 10px; }
 .belt-run i {
