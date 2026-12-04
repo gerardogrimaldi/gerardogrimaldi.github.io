@@ -375,8 +375,8 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
 /* ------------------------------------------------------------ larger screens */
 
 @media (min-width: 760px) {
-  .grid { grid-template-columns: 1.5fr 1fr; align-items: stretch; }
-  .card-game { display: grid; grid-template-columns: minmax(220px, 0.9fr) 1.1fr; }
+  .grid { align-items: stretch; }
+  .card-game { display: grid; grid-template-columns: minmax(180px, 0.8fr) 1.2fr; }
   .card-game .shot { border-bottom: none; border-right: 2px solid var(--line); align-items: center; padding: 28px; }
   /* full phone, vertically centered */
   .card-game .phone {
@@ -389,8 +389,14 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
   }
   .card-game .phone img { border-radius: 24px; }
-  .card-next { display: flex; flex-direction: column; }
-  .card-next .mystery { flex: 1; }
+  .card-next { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(180px, 0.4fr) 1fr; }
+  .card-next .mystery { min-height: 180px; border-bottom: none; border-right: 2px dashed var(--line); }
+  .card-next .card-body { align-self: center; }
+}
+
+/* wide screens: the two game cards side by side, the teaser as a strip below */
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: 1fr 1fr; }
 }
 
 /* ------------------------------------------------------------ a11y */
