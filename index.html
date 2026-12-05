@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Gerardo Grimaldi — games &amp; web experiments</title>
-  <meta name="description" content="Gerardo Grimaldi builds small, satisfying games for the web and mobile. Play TruckSort, and see what's coming next." />
+  <meta name="description" content="Gerardo Grimaldi builds small, satisfying games for the web and mobile: TruckSort, MemoTiles, SwarmDash, PopWord and VoidSnack." />
   <meta name="theme-color" content="#161828" />
   <link rel="canonical" href="https://gerardogrimaldi.com/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -12,14 +12,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gerardogrimaldi.com/" />
   <meta property="og:title" content="Gerardo Grimaldi — games & web experiments" />
-  <meta property="og:description" content="Small, satisfying games for the web and mobile. Play TruckSort now." />
+  <meta property="og:description" content="Small, satisfying games for the web and mobile. Pick one and play." />
   <meta property="og:image" content="https://gerardogrimaldi.com/assets/trucksort.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="top">
@@ -39,7 +39,7 @@
       <h1>Hi, I'm Gerardo.<br /><span class="grad">I make small, satisfying games.</span></h1>
       <p class="lede">Bite-sized games that run in your browser and on your phone. Built in the open, one project at a time.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="/TruckSort/">Play TruckSort</a>
+        <a class="btn btn-primary" id="playRandom" href="/TruckSort/">Play TruckSort</a>
         <a class="btn btn-ghost" href="#projects">See projects</a>
       </div>
     </section>
@@ -170,6 +170,28 @@
           </div>
         </article>
 
+        <article class="card card-game">
+          <a class="shot" href="/VoidSnack/" aria-label="Play VoidSnack">
+            <span class="phone">
+              <img src="assets/voidsnack.jpg" width="600" height="1200" alt="VoidSnack: a glowing hole in a 3D toy city with buses, cars, shops and trees around it" loading="lazy" />
+            </span>
+          </a>
+          <div class="card-body">
+            <div class="tags"><span class="tag live">Playable now</span><span class="tag">3D</span><span class="tag">Action</span></div>
+            <h3>VoidSnack</h3>
+            <p>Be the hole, eat the world. Drag to move and swallow anything smaller than you, from cones and berries all the way up to towers, barns and rockets. Race four hungry bot holes, or beat the clock.</p>
+            <ul class="facts">
+              <li>12 levels in 4 worlds: city, picnic, farm and moon</li>
+              <li>Races where bigger holes swallow smaller ones</li>
+              <li>Real 3D with soft shadows, right in the browser</li>
+            </ul>
+            <div class="card-cta">
+              <a class="btn btn-primary" href="/VoidSnack/">Play now</a>
+              <a class="btn btn-ghost" href="https://github.com/gerardogrimaldi/VoidSnack" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
         <article class="card card-next" aria-label="Next project, coming soon">
           <div class="mystery" aria-hidden="true">
             <span class="q">?</span>
@@ -177,7 +199,7 @@
           </div>
           <div class="card-body">
             <div class="tags"><span class="tag soon">Coming next</span></div>
-            <h3>Project #5</h3>
+            <h3>Project #6</h3>
             <p>Something new is in the workshop. Another small game, built for the web first and phones right after.</p>
             <div class="progress" role="img" aria-label="Work in progress">
               <span></span>
@@ -195,6 +217,15 @@
   </footer>
 
   <script>
+    // the big button up top plays a random game each visit
+    (function () {
+      var games = ['TruckSort', 'MemoTiles', 'SwarmDash', 'PopWord', 'VoidSnack'];
+      var g = games[Math.floor(Math.random() * games.length)];
+      var b = document.getElementById('playRandom');
+      if (!b) return;
+      b.href = '/' + g + '/';
+      b.textContent = 'Play ' + g;
+    })();
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // conveyor belt: add copies of the cube run until it covers the screen plus one run,
