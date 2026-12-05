@@ -24,7 +24,7 @@
       <div id="dollars" class="cards"></div>
       <h2 class="section">Otras monedas <small>oficial</small></h2>
       <div id="currencies" class="mini-grid"></div>
-      <p class="source">Datos: <a href="https://dolarapi.com" target="_blank" rel="noopener">DolarApi</a> y <a href="https://argentinadatos.com" target="_blank" rel="noopener">ArgentinaDatos</a>. Valores de referencia.</p>
+      <p class="source">Datos: <a href="https://dolarapi.com" target="_blank" rel="noopener">DolarApi</a> y <a href="https://argentinadatos.com" target="_blank" rel="noopener">ArgentinaDatos</a>. Valores de referencia. · <a href="/privacy/#es">Privacidad</a></p>
     </section>
 
     <section id="tab-convert" class="tab">
