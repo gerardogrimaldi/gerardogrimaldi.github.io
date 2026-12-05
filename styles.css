@@ -399,9 +399,9 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
 }
 
 /* wide screens: game cards side by side, all the same size (phone on top, text below,
-   buttons pinned to the bottom); the teaser is a full-width strip below */
+   buttons pinned to the bottom), two per row; the teaser is a full-width strip below */
 @media (min-width: 1000px) {
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-game { display: flex; flex-direction: column; }
   .card-game .shot {
     border-right: none;
