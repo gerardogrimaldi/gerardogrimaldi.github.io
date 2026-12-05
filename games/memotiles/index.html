@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MemoTiles: how to play and tips — Gerardo Grimaldi</title>
+  <meta name="description" content="The memory game you played as a kid, but it keeps changing the rules on you." />
+  <meta name="theme-color" content="#161828" />
+  <link rel="canonical" href="https://gerardogrimaldi.com/games/memotiles/" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://gerardogrimaldi.com/games/memotiles/" />
+  <meta property="og:title" content="MemoTiles: how to play and tips — Gerardo Grimaldi" />
+  <meta property="og:description" content="The memory game you played as a kid, but it keeps changing the rules on you." />
+  <meta property="og:image" content="https://gerardogrimaldi.com/assets/memotiles.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9034277405854547" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034277405854547" crossorigin="anonymous"></script>
+
+  <style>
+    .article { max-width: 780px; margin: 0 auto; padding: 28px 20px 56px; line-height: 1.7; }
+    .article h1 { font-family: Fredoka, system-ui, sans-serif; font-size: clamp(34px, 7vw, 52px); line-height: 1.1; margin: 6px 0 10px; }
+    .article h2 { font-family: Fredoka, system-ui, sans-serif; font-size: 24px; margin: 32px 0 8px; }
+    .article p, .article li { color: var(--muted); font-size: 17px; }
+    .article strong { color: var(--text); }
+    .article .lead { font-size: 20px; color: var(--text); }
+    .article ol, .article ul { padding-left: 22px; }
+    .article li { margin: 6px 0; }
+    .article a { color: var(--text); }
+    .article .crumbs { font-size: 14px; color: var(--muted); }
+    .article .crumbs a { color: var(--muted); }
+    .article .shot-wide { display: flex; gap: 24px; align-items: center; margin: 22px 0; flex-wrap: wrap; }
+    .article .shot-wide img { width: 220px; max-width: 46vw; border-radius: 26px; border: 6px solid #2a2d55; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+    .article .shot-wide .facts { margin: 0; }
+    .article .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 8px; }
+    .article .rate { border-left: 4px solid var(--c, #4cc38a); padding: 2px 0 2px 14px; margin: 18px 0; }
+    .article .rate h3 { font-family: Fredoka, system-ui, sans-serif; font-size: 20px; margin: 0; color: var(--text); }
+    .article .updated { font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Gerardo Grimaldi, home">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Gerardo Grimaldi</span>
+    </a>
+    <nav class="nav">
+      <a href="/#projects">Projects</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+
+  <main class="article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/#projects">Games</a> › MemoTiles</p>
+    <h1>MemoTiles</h1>
+    <p class="lead">The memory game you played as a kid, but it keeps changing the rules on you.</p>
+    <div class="shot-wide">
+      <img src="/assets/memotiles.jpg" width="600" height="1200" alt="Screenshot of MemoTiles" loading="lazy" />
+      <div>
+        <p>Free to play in your browser, on your phone or your computer. No download, no sign-up.</p>
+        <div class="cta"><a class="btn btn-primary" href="/MemoTiles/">Play MemoTiles</a></div>
+      </div>
+    </div>
+    <p>You know this one: a grid of tiles face down, two of every picture, flip two at a time and try to remember where everything was. I love it, but after a few rounds it always felt the same. So MemoTiles keeps throwing something new at you every few levels.</p><p>First come the lookalikes: emojis that are almost, but not quite, identical, so a quick glance isn&#x27;t enough anymore. Then tiles that shuffle around when you guess wrong a few times (they glow for a second, if you&#x27;re paying attention). Then levels where you need three of a kind instead of two, bombs that scramble the board, and eventually a clock. Each twist gets a quick explanation the first time it shows up, so nothing feels unfair.</p>
+    <h2>How it plays</h2>
+    <p>Flip two tiles. Same picture, they stay open. Different, they flip back and it&#x27;s on you to remember them. Clear the board to finish the level. There are 20 levels, and the fewer moves you need, the more stars you get, up to three.</p>
+    <h2>A few tips</h2>
+    <ul><li>Some levels show you every tile for a few seconds at the start. Try to memorize one row at a time instead of the whole board.</li><li>When you flip a new tile, pause and ask yourself if you&#x27;ve already seen its partner.</li><li>On shuffle levels, watch the tiles that glow. Those are the ones that moved.</li></ul>
+    <h2>Behind the scenes</h2>
+    <p>The move target for three stars isn&#x27;t a guess. For each level, a computer player with perfect memory plays it dozens of times and I use its typical score. So three stars really means you played as well as a machine that never forgets. If you're curious, all the code is on <a href="https://github.com/gerardogrimaldi/MemoTiles" target="_blank" rel="noopener">GitHub</a>.</p>
+    <h2>Want something else?</h2>
+    <p>Try <a href="/games/trucksort/">TruckSort</a> · <a href="/games/swarmdash/">SwarmDash</a> · <a href="/games/popword/">PopWord</a> · <a href="/games/voidsnack/">VoidSnack</a>.</p>
+  </main>
+  <footer class="foot">
+    <p>© 2026 Gerardo Grimaldi</p>
+    <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+</body>
+</html>
