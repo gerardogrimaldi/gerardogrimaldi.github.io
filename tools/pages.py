@@ -251,6 +251,52 @@ body = f"""
   </main>"""
 urls.append(page("/dolar-hoy/guia/", "Tipos de dólar en Argentina: oficial, blue, MEP, CCL y más — Dólar Hoy", "Guía rápida de los tipos de dólar en Argentina: qué es el oficial, blue, MEP, CCL, tarjeta, cripto y mayorista, qué es la brecha y cómo usar el conversor.", "dolarhoy.jpg", body, lang="es-AR"))
 
+# ---- Dólar Hoy terms (Spanish + English) ----
+body = """
+  <main class="article">
+    <p class="crumbs"><a href="/">Inicio</a> › <a href="/DolarHoy/">Dólar Hoy</a> › Términos y condiciones</p>
+    <h1>Términos y condiciones de uso de Dólar Hoy</h1>
+    <p class="updated">Última actualización: 7 de diciembre de 2026 · <a href="#en">Read in English</a></p>
+    <p class="lead">Dólar Hoy es una app informativa: muestra cotizaciones de referencia del dólar y de otras monedas en Argentina. Usarla, en la web o en Android, implica aceptar estos términos.</p>
+
+    <h2>1. Qué es y qué no es</h2>
+    <p>Dólar Hoy solo muestra datos. No compra ni vende monedas, no es una casa de cambio, un banco, un broker ni un intermediario, no recibe dinero ni pide datos bancarios, y no ofrece asesoramiento financiero, legal ni impositivo. Nada de lo que se muestra es una recomendación para comprar, vender o mantener ninguna moneda o activo.</p>
+
+    <h2>2. De dónde salen los datos</h2>
+    <p>Las cotizaciones se obtienen de fuentes públicas de terceros: <a href="https://dolarapi.com" target="_blank" rel="noopener">DolarApi.com</a> y <a href="https://argentinadatos.com" target="_blank" rel="noopener">ArgentinaDatos.com</a>. Dólar Hoy no produce esos valores y no controla esas fuentes.</p>
+
+    <h2>3. Valores de referencia, sin garantías</h2>
+    <p>Los valores son orientativos y pueden tener demoras, diferencias con los precios reales o errores. La app se ofrece "tal cual", sin garantía de exactitud, integridad, actualización ni disponibilidad permanente. Antes de operar, confirmá el precio final en tu banco, broker o casa de cambio.</p>
+
+    <h2>4. Responsabilidad</h2>
+    <p>El uso que hagas de la información es exclusivamente tu responsabilidad. El desarrollador no se responsabiliza por decisiones tomadas en base a los datos mostrados, ni por pérdidas, daños o perjuicios de cualquier tipo, directos o indirectos, que puedan derivarse del uso de la app o de la imposibilidad de usarla.</p>
+
+    <h2>5. Publicidad y privacidad</h2>
+    <p>La app es gratuita y se sostiene con anuncios de Google (AdSense en la web, AdMob en Android). No hay cuentas ni registros. Cómo se manejan los datos se explica en la <a href="/privacy/#es">política de privacidad</a>.</p>
+
+    <h2>6. Marcas y contenidos de terceros</h2>
+    <p>Los nombres de bancos, entidades y fuentes de datos que aparecen pertenecen a sus respectivos dueños y se mencionan solo para identificar el origen de la información.</p>
+
+    <h2>7. Cambios</h2>
+    <p>Estos términos pueden actualizarse. La versión vigente es siempre la publicada en esta página, con su fecha. Seguir usando la app después de un cambio implica aceptarlo.</p>
+
+    <h2>8. Contacto</h2>
+    <p>Consultas: <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">github.com/gerardogrimaldi</a>.</p>
+
+    <hr id="en" style="margin:40px 0;border:0;border-top:1px solid var(--line)">
+    <h1 style="font-size:32px">Dólar Hoy terms of use (English)</h1>
+    <p>Dólar Hoy is an information-only app that displays reference exchange rates for Argentina. By using it you accept these terms.</p>
+    <ul>
+      <li><strong>Display only.</strong> It does not buy or sell currency, is not an exchange house, bank, broker or intermediary, handles no money or banking details, and gives no financial, legal or tax advice.</li>
+      <li><strong>Third-party data.</strong> Rates come from public third-party sources (DolarApi.com and ArgentinaDatos.com), which the developer does not control.</li>
+      <li><strong>No warranty.</strong> Values are for reference only and may be delayed or inaccurate. The app is provided "as is", without any warranty of accuracy, completeness or availability. Confirm prices with your bank or broker before any transaction.</li>
+      <li><strong>No liability.</strong> How you use the information is solely your responsibility. The developer is not liable for any decision made based on it, or for any direct or indirect loss or damage arising from using, or being unable to use, the app.</li>
+      <li><strong>Ads and privacy.</strong> The app is free and shows Google ads. See the <a href="/privacy/">privacy policy</a>.</li>
+      <li><strong>Changes.</strong> These terms may be updated; the version on this page, with its date, is the one in force.</li>
+    </ul>
+  </main>"""
+urls.append(page("/dolar-hoy/terminos/", "Términos y condiciones — Dólar Hoy", "Términos de uso de Dólar Hoy: una app informativa que muestra cotizaciones de referencia del dólar en Argentina, sin asesoramiento financiero ni responsabilidad por el uso de los datos.", "dolarhoy.jpg", body, lang="es-AR"))
+
 # ---- About ----
 games_list = "".join(f'<li><a href="/games/{g["slug"]}/"><strong>{g["name"]}</strong></a>: {html.escape(g["tagline"])}</li>' for g in GAMES)
 body = f"""
