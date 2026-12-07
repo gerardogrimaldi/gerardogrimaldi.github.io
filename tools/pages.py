@@ -7,7 +7,7 @@ import os
 
 SITE = "https://gerardogrimaldi.com"
 CSS_V = "9"
-UPDATED = "2026-12-05"
+UPDATED = "2026-12-07"
 
 HEAD = """<!doctype html>
 <html lang="{lang}">
@@ -132,6 +132,21 @@ GAMES = [
         ],
         "behind": "It runs in real 3D right in your browser, with soft shadows and lighting. There are no 3D model files: every car, cow and rocket is built in code out of simple shapes, which is why everything has that chunky toy look.",
     },
+    {
+        "slug": "terratrail", "name": "TerraTrail", "path": "/TerraTrail/", "image": "terratrail.jpg", "genre": "3D Territory",
+        "tagline": "Leave your land, draw a loop, come back home. Everything inside is yours.",
+        "story": [
+            "TerraTrail is a game about painting the map your color. You start with a tiny patch of land. Step outside it and you leave a trail behind you. Make it back home and everything the loop wraps around becomes yours. The catch: while you're out there, your trail is your weak spot. If anyone runs into it before you get home, you're out.",
+            "Each level is a real country, and the map has its shape: you start in Uruguay and work your way through Spain, Germany, France, Italy, Mexico, Argentina, Brazil and Australia, all the way to the United States. Every country is bigger than the last, with more rivals who get bolder about cutting your trail. To win you have to own a set share of the country, starting at 25%.",
+        ],
+        "play": "Drag anywhere on the screen and your character heads the way your finger moves. On a computer you can point with the mouse or use the arrow keys. The coast works like a wall, so you can run along the shore to grab the edges. Before you start, pick your buddy: a cat, frog, bunny, penguin, donut, rice ball, robot or paint pot. Each one stamps its own pattern on the land it owns, like paw prints, sprinkles or snowflakes.",
+        "tips": [
+            "Small loops are safe loops. A long trail far from home is an invitation for someone to cut it.",
+            "Watch the other players' trails. Crossing one knocks that player out, and their land goes back up for grabs.",
+            "Bumping into someone head-on while you're both out of your land knocks you both out. If you're safe at home when it happens, only they're out.",
+        ],
+        "behind": "It's built with Three.js, so the countries, the characters and the land you claim are real 3D. Every character is made in code from simple shapes, with no model files. The claimed land is rebuilt as a smooth 3D shape every time someone closes a loop. To balance the rivals I let bots play every country by themselves and watched how long they lasted.",
+    },
 ]
 
 PAGE_CSS = """
@@ -249,7 +264,7 @@ body = f"""
       <li><a href="/DolarHoy/"><strong>Dólar Hoy</strong></a>: every Argentine dollar rate in one place, with a converter and charts. I first released it on Google Play back in 2020, and this is the fourth version, rebuilt from scratch. If the names confuse you, I wrote <a href="/dolar-hoy/guia/">a quick guide in Spanish</a>.</li>
     </ul>
     <h2>How I make them</h2>
-    <p>Mostly TypeScript and plain web technology. The 2D games draw on a canvas, and VoidSnack uses Three.js to get real 3D in the browser. One thing I enjoy doing: for most games I write a little computer player that plays every level by itself. It's how I check that every level can actually be beaten, and how I decide how many moves or seconds earn you three stars. All the code is public on <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a>, so you can see exactly how everything works.</p>
+    <p>Mostly TypeScript and plain web technology. The 2D games draw on a canvas, and VoidSnack and TerraTrail use Three.js to get real 3D in the browser. One thing I enjoy doing: for most games I write a little computer player that plays every level by itself. It's how I check that every level can actually be beaten, and how I decide how many moves or seconds earn you three stars. All the code is public on <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a>, so you can see exactly how everything works.</p>
     <h2>About the ads</h2>
     <p>Some pages show ads from Google. They help keep everything free. I keep them out of the games themselves so they never get in the way while you're playing, and the games don't collect anything about you: your progress stays on your own device. The details are in the <a href="/privacy/">privacy policy</a>.</p>
     <h2>Say hi</h2>

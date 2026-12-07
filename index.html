@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Gerardo Grimaldi — games &amp; web experiments</title>
-  <meta name="description" content="Gerardo Grimaldi builds small, satisfying games for the web and mobile: TruckSort, MemoTiles, SwarmDash, PopWord and VoidSnack." />
+  <meta name="description" content="Gerardo Grimaldi builds small, satisfying games for the web and mobile: TruckSort, MemoTiles, SwarmDash, PopWord, VoidSnack and TerraTrail." />
   <meta name="theme-color" content="#161828" />
   <link rel="canonical" href="https://gerardogrimaldi.com/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -197,6 +197,28 @@
         </article>
 
         <article class="card card-game">
+          <a class="shot" href="/TerraTrail/" aria-label="Play TerraTrail">
+            <span class="phone">
+              <img src="assets/terratrail.jpg" width="600" height="1200" alt="TerraTrail: a blue cat leaves a curvy trail across a 3D map of France, next to its land covered in paw prints" loading="lazy" />
+            </span>
+          </a>
+          <div class="card-body">
+            <div class="tags"><span class="tag live">Playable now</span><span class="tag">3D</span><span class="tag">Territory</span></div>
+            <h3>TerraTrail</h3>
+            <p>Leave your land, draw a loop and come back home: everything inside turns your color. Just don't let anyone touch your trail while you're out. Every level is a real country, from Uruguay to the United States.</p>
+            <ul class="facts">
+              <li>10 countries, each bigger with more rivals</li>
+              <li>8 buddies to play as, from a cat to a paint pot</li>
+              <li>Made for phones: drag anywhere to steer</li>
+            </ul>
+            <div class="card-cta">
+              <a class="btn btn-primary" href="/TerraTrail/">Play now</a>
+              <a class="btn btn-ghost" href="/games/terratrail/">How to play</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-game">
           <a class="shot" href="/DolarHoy/" aria-label="Open Dólar Hoy">
             <span class="phone">
               <img src="assets/dolarhoy.jpg" width="600" height="1200" alt="Dólar Hoy: cards with the official, blue and MEP dollar buy and sell prices, daily change and gap" loading="lazy" />
@@ -245,7 +267,7 @@
   <script>
     // the big button up top plays a random game each visit
     (function () {
-      var games = ['TruckSort', 'MemoTiles', 'SwarmDash', 'PopWord', 'VoidSnack'];
+      var games = ['TruckSort', 'MemoTiles', 'SwarmDash', 'PopWord', 'VoidSnack', 'TerraTrail'];
       var g = games[Math.floor(Math.random() * games.length)];
       var b = document.getElementById('playRandom');
       if (!b) return;
