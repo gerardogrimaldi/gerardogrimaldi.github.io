@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Gerardo Grimaldi — games &amp; web experiments</title>
-  <meta name="description" content="Gerardo Grimaldi builds small, satisfying games for the web and mobile: TruckSort, MemoTiles, SwarmDash, PopWord, VoidSnack and TerraTrail." />
+  <meta name="description" content="Gerardo Grimaldi builds small, satisfying games for the web and mobile: TruckSort, MemoTiles, SwarmDash, PopWord, VoidSnack, TerraTrail and Kaboom Pass." />
   <meta name="theme-color" content="#161828" />
   <link rel="canonical" href="https://gerardogrimaldi.com/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -219,6 +219,28 @@
         </article>
 
         <article class="card card-game">
+          <a class="shot" href="/KaboomPass/" aria-label="Play Kaboom Pass">
+            <span class="phone">
+              <img src="assets/kaboompass.jpg" width="600" height="1200" alt="Kaboom Pass: a grid of tiles with pink and blue paw prints and a sleepy pink bomb that just went off" loading="lazy" />
+            </span>
+          </a>
+          <div class="card-body">
+            <div class="tags"><span class="tag live">Playable now</span><span class="tag">2 players</span><span class="tag">Party</span></div>
+            <h3>Kaboom Pass</h3>
+            <p>Hide three bombs, then take turns guessing where it's safe to step. Both players pick a cell in secret and the picks are revealed together: a safe tile scores a point, the other player's bomb costs you a life.</p>
+            <ul class="facts">
+              <li>Pass the phone with a friend, or play the machine</li>
+              <li>A curtain screen keeps your bombs secret</li>
+              <li>English and Spanish</li>
+            </ul>
+            <div class="card-cta">
+              <a class="btn btn-primary" href="/KaboomPass/">Play now</a>
+              <a class="btn btn-ghost" href="/games/kaboompass/">How to play</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-game">
           <a class="shot" href="/DolarHoy/" aria-label="Open Dólar Hoy">
             <span class="phone">
               <img src="assets/dolarhoy.jpg" width="600" height="1200" alt="Dólar Hoy: cards with the official, blue and MEP dollar buy and sell prices, daily change and gap" loading="lazy" />
@@ -247,7 +269,7 @@
           </div>
           <div class="card-body">
             <div class="tags"><span class="tag soon">Coming next</span></div>
-            <h3>Project #7</h3>
+            <h3>Project #8</h3>
             <p>Something new is in the workshop. Another small game, built for the web first and phones right after.</p>
             <div class="progress" role="img" aria-label="Work in progress">
               <span></span>
@@ -267,7 +289,7 @@
   <script>
     // the big button up top plays a random game each visit
     (function () {
-      var games = ['TruckSort', 'MemoTiles', 'SwarmDash', 'PopWord', 'VoidSnack', 'TerraTrail'];
+      var games = ['TruckSort', 'MemoTiles', 'SwarmDash', 'PopWord', 'VoidSnack', 'TerraTrail', 'KaboomPass'];
       var g = games[Math.floor(Math.random() * games.length)];
       var b = document.getElementById('playRandom');
       if (!b) return;

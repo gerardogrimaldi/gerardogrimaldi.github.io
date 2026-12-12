@@ -147,6 +147,21 @@ GAMES = [
         ],
         "behind": "It's built with Three.js, so the countries, the characters and the land you claim are real 3D. Every character is made in code from simple shapes, with no model files. The claimed land is rebuilt as a smooth 3D shape every time someone closes a loop. To balance the rivals I let bots play every country by themselves and watched how long they lasted.",
     },
+    {
+        "slug": "kaboompass", "name": "Kaboom Pass", "path": "/KaboomPass/", "image": "kaboompass.jpg", "genre": "2-Player Party",
+        "tagline": "Hide three bombs. Pick a tile. Hope it isn't one of theirs.",
+        "story": [
+            "Kaboom Pass is a little duel for two people and one phone. The board is a 6 by 4 grid. Before the game starts, each player hides three bombs on it without the other one seeing. From then on it's a guessing game: every round you both choose a tile to step on, and you can never step on your own bombs.",
+            "The picks happen in secret and get revealed at the same time. A safe tile is worth a point. Stepping on the other player's bomb blows it up and costs you one of your three lives. If you both choose the same tile, you bump into each other and nobody scores. The game ends when someone runs out of lives or when the only tiles left are bombs, and then the most points wins.",
+        ],
+        "play": "Pick 2 players to pass one phone around, or play against the machine. When it's the other person's turn, a colored curtain covers the screen and tells you who should take the phone, so nobody sees where the bombs are. Tap a tile to choose it and tap the button to confirm. When you've both picked, put the phone between you and press Reveal.",
+        "tips": [
+            "Your own bombs block tiles for you, so think about where the other player is likely to step, not just where you want to hide.",
+            "Every tile that gets used makes the remaining ones riskier. Points come easy early on and much harder at the end.",
+            "If points and lives are tied at the end, whoever blew up later wins.",
+        ],
+        "behind": "I simulated tens of thousands of games with two computer players to tune it. The first version ended in a draw about a third of the time, so I added the tiebreak, and now draws are rare. The game works in English and in Spanish and follows your phone's language.",
+    },
 ]
 
 PAGE_CSS = """
