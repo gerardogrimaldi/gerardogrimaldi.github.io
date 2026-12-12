@@ -438,3 +438,17 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- install the games ---------- */
+.tag.app { background: rgba(255, 200, 61, 0.14); color: #ffd36b; }
+.install { max-width: var(--max); margin: 0 auto; padding: 24px var(--gutter) 60px; }
+.install-lead { color: var(--muted); max-width: 640px; margin: -8px 0 22px; font-size: 1.05rem; }
+.install-icons { display: flex; flex-wrap: wrap; gap: 16px 10px; margin-bottom: 26px; }
+.install-icons a { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 600; text-align: center; }
+.install-icons img { width: 66px; height: 66px; border-radius: 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); transition: transform 0.15s; }
+.install-icons a:hover img { transform: translateY(-3px) scale(1.04); }
+.install-steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.step-card { background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 2px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.step-card h3 { margin: 0 0 10px; font-size: 1.3rem; }
+.step-card ol { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
+.step-card b { color: var(--text); }

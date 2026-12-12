@@ -6,7 +6,7 @@ import html
 import os
 
 SITE = "https://gerardogrimaldi.com"
-CSS_V = "10"
+CSS_V = "11"
 UPDATED = "2026-12-07"
 
 HEAD = """<!doctype html>
