@@ -295,6 +295,26 @@ h1 { font-size: clamp(2.2rem, 8.5vw, 4.4rem); font-weight: 700; }
 .phone img { border-radius: 22px 22px 0 0; width: 100%; height: auto; }
 .shot:hover .phone, .shot:focus-visible .phone { transform: translateY(-6px); }
 
+/* desktop app screenshot in a window frame */
+.desk {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  border: 2px solid #4a4f7c;
+  border-bottom: none;
+  background: #12131c;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+.desk img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.shot:hover .desk, .shot:focus-visible .desk { transform: translateY(-6px); }
+@media (min-width: 760px) and (max-width: 999px) {
+  .card-game .desk { border-radius: 14px; border-bottom: 2px solid #4a4f7c; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+}
+
 /* coming next */
 .card-next { border-style: dashed; }
 .mystery {

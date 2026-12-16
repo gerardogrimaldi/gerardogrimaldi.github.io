@@ -6,7 +6,7 @@ import html
 import os
 
 SITE = "https://gerardogrimaldi.com"
-CSS_V = "11"
+CSS_V = "12"
 UPDATED = "2026-12-07"
 
 HEAD = """<!doctype html>
@@ -322,6 +322,30 @@ body = """
   </main>"""
 urls.append(page("/dolar-hoy/terminos/", "Términos y condiciones — Dólar Hoy", "Términos de uso de Dólar Hoy: una app informativa que muestra cotizaciones de referencia del dólar en Argentina, sin asesoramiento financiero ni responsabilidad por el uso de los datos.", "dolarhoy.jpg", body, lang="es-AR"))
 
+# ---- AgentDeck ----
+body = """
+  <main class="article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/#projects">Projects</a> › AgentDeck</p>
+    <h1>AgentDeck</h1>
+    <p class="lead">One window for the terminals, AI coding agents and dev servers of every project. A free, open-source Windows app written in Rust.</p>
+    <p><img src="/assets/agentdeck.jpg" width="1200" height="582" alt="AgentDeck window with project spaces and pane cards" style="width:100%;height:auto;border-radius:12px;border:2px solid #4a4f7c" loading="lazy" /></p>
+    <h2>Why I made it</h2>
+    <p>My desktop had turned into a wall of little launcher scripts: one to open a project folder and resume a Claude Code session, another to start a dev server, another for a local model. Each one opened its own console, and I never knew which ones were still running. AgentDeck puts all of that in one place.</p>
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Spaces</strong>: one per project, holding its shells, agents and servers, each with its own folder, color and environment.</li>
+      <li><strong>Built-in terminals</strong>: every pane runs inside the window, with scrollback, copy and paste, and mouse support.</li>
+      <li><strong>Supervision</strong>: start order, dependencies, readiness checks, and automatic restart if something crashes.</li>
+      <li><strong>Discovery</strong>: finds the Claude Code and Codex sessions and Ollama models already on your PC and adds them in one click.</li>
+      <li><strong>AI-configurable</strong>: a command line with JSON output and an MCP server, so an agent can set up a space for you.</li>
+      <li><strong>Themes</strong>: every color, font and spacing is configurable, with built-in themes including an 80s neon one.</li>
+      <li><strong>Updates</strong>: a small installer, and the app updates itself from GitHub releases, checking every download.</li>
+    </ul>
+    <h2>Get it</h2>
+    <p>Download the installer from the <a href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">latest release</a>. It installs per user, without administrator rights. The source code, documentation and release notes are on <a href="https://github.com/gerardogrimaldi/AgentDeck" target="_blank" rel="noopener">GitHub</a>.</p>
+  </main>"""
+urls.append(page("/agentdeck/", "AgentDeck: one window for terminals, AI agents and dev servers — Gerardo Grimaldi", "AgentDeck is a free, open-source Windows app that groups terminals, AI coding agents and dev servers into project spaces, configurable visually, from the CLI or by an AI agent.", "agentdeck.jpg", body))
+
 # ---- About ----
 games_list = "".join(f'<li><a href="/games/{g["slug"]}/"><strong>{g["name"]}</strong></a>: {html.escape(g["tagline"])}</li>' for g in GAMES)
 body = f"""
@@ -333,6 +357,7 @@ body = f"""
     <h2>What's here so far</h2>
     <ul>{games_list}
       <li><a href="/DolarHoy/"><strong>Dólar Hoy</strong></a>: every Argentine dollar rate in one place, with a converter and charts. I first released it on Google Play back in 2020, and this is the fourth version, rebuilt from scratch. If the names confuse you, I wrote <a href="/dolar-hoy/guia/">a quick guide in Spanish</a>.</li>
+      <li><a href="/agentdeck/"><strong>AgentDeck</strong></a>: a Windows app that keeps the terminals, AI coding agents and dev servers of each project in one window.</li>
     </ul>
     <h2>How I make them</h2>
     <p>Mostly TypeScript and plain web technology. The 2D games draw on a canvas, and VoidSnack and TerraTrail use Three.js to get real 3D in the browser. One thing I enjoy doing: for most games I write a little computer player that plays every level by itself. It's how I check that every level can actually be beaten, and how I decide how many moves or seconds earn you three stars. All the code is public on <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a>, so you can see exactly how everything works.</p>
