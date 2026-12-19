@@ -143,6 +143,7 @@
     <li>Consoles run in a small background process, so they <strong>outlive the window</strong>. Closing AgentDeck asks what to do; <strong>Keep them running</strong> leaves them working, and they come back in their tabs, with their history, when you open AgentDeck again.</li>
     <li><strong>Updates</strong> restart AgentDeck the same way: keep the consoles and they carry on.</li>
     <li><strong>After a restart of the PC</strong> the consoles that were open open again; Claude Code panes resume the conversation they had.</li>
+    <li><strong>Whenever a Claude Code pane starts</strong> (also after it stopped by itself) it picks up the conversation it had last: by its name (<code>/rename</code>) when that name is used only once in the folder, otherwise by its id. A pane with its own <code>resume</code> in the config keeps that one.</li>
     <li>To choose for good, Settings → Startup → <em>When AgentDeck closes</em>: keep running, stop all, or ask.</li>
     </ul>
     <h2 id="moving-around">Moving around<a class="anchor" href="#moving-around" aria-label="Link to this section">#</a></h2>
