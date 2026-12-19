@@ -74,7 +74,7 @@
     <p>AgentDeck keeps your terminals, coding agents and dev servers together, one <strong>space</strong> per project. This manual covers everything you can do in the window; the command line and the MCP server for agents are at the end. Inside AgentDeck press <strong>F1</strong> (or the <strong>?</strong> in the top bar) to read it, and <strong>Ctrl+K</strong> finds any section by name.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="/agentdeck/">About AgentDeck</a></p>
     <h2>Contents</h2>
-    <ul class="toc"><li><a href="#getting-started">Getting started</a></li><li><a href="#spaces-and-panes">Spaces and panes</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#consoles">Consoles</a></li><li><a href="#inbox-and-notifications">Inbox and notifications</a></li><li><a href="#tasks-worktrees">Tasks (worktrees)</a></li><li><a href="#keeping-consoles-running">Keeping consoles running</a></li><li><a href="#moving-around">Moving around</a></li><li><a href="#settings-and-looks">Settings and looks</a></li><li><a href="#command-line">Command line</a></li><li><a href="#agents-driving-agents">Agents driving agents</a></li></ul>
+    <ul class="toc"><li><a href="#getting-started">Getting started</a></li><li><a href="#spaces-and-panes">Spaces and panes</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#consoles">Consoles</a></li><li><a href="#the-bottom-bar">The bottom bar</a></li><li><a href="#inbox-and-notifications">Inbox and notifications</a></li><li><a href="#tasks-worktrees">Tasks (worktrees)</a></li><li><a href="#keeping-consoles-running">Keeping consoles running</a></li><li><a href="#moving-around">Moving around</a></li><li><a href="#settings-and-looks">Settings and looks</a></li><li><a href="#command-line">Command line</a></li><li><a href="#agents-driving-agents">Agents driving agents</a></li></ul>
     <h2 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
     <ol>
     <li><strong>Make a space.</strong> Click <strong>+</strong> next to <em>Spaces</em> in the sidebar. Give it a name, the project's folder and a color.</li>
@@ -85,6 +85,7 @@
     <h2 id="spaces-and-panes">Spaces and panes<a class="anchor" href="#spaces-and-panes" aria-label="Link to this section">#</a></h2>
     <ul>
     <li><strong>The sidebar</strong> lists your spaces. Click one to open it; drag to reorder; right-click for <em>Edit space</em>, <em>Duplicate</em>, <em>New task…</em> and more. A number beside a space is how many of its panes are running; an orange dot means one of them needs you.</li>
+    <li><strong>Git at a glance.</strong> When a space's folder is a git repo, its header shows the branch and the work not committed yet (<code>main · 3 changed +40 −2</code>); the sidebar's tooltip says it too.</li>
     <li><strong>The Overview tab</strong> shows a card per pane: what it runs, its state (running, ready, idle, ended, failed), and ▶ / ■ to start or stop it. <strong>⋯</strong> on a card edits, duplicates or removes the pane.</li>
     <li><strong>Editing.</strong> <em>Edit space</em> and <em>Edit pane</em> open a form with every option: folder, color, icon, environment variables, secrets, the agent and its account (profile), and the startup options below.</li>
     <li><strong>Startup options</strong> (per pane): start automatically, wait for another pane first, wait until it is ready (a port answers, a line appears in its output, or a delay passes), run a command before it, and restart it when it crashes (with a growing wait between tries).</li>
@@ -96,13 +97,13 @@
     <li><strong>Ctrl+Tab / Ctrl+Shift+Tab</strong> go to the next / previous tab; <strong>Ctrl+Shift+PageUp / PageDown</strong> move the tab you are on.</li>
     <li><strong>Too many tabs?</strong> The ones that don't fit fade out at the edge with a count (<em>‹ 3</em>, <em>5 ›</em>). Scroll the tabs with the <strong>mouse wheel</strong>, or click the count.</li>
     <li><strong>On an agent's tab</strong> a small spinner means it is working; a check means it finished (orange until you look). An orange dot means it needs you.</li>
-    <li><strong>Right-click a tab</strong> for: <em>Find…</em>, <em>Save output…</em>, <em>Restart</em>, <em>Close other tabs</em>, and typing into several consoles at once.</li>
+    <li><strong>Right-click a tab</strong> for: <em>Find…</em>, <em>Save output…</em>, <em>Rename…</em>, <em>Restart</em>, <em>Close other tabs</em>, and typing into several consoles at once.</li>
     </ul>
     <h2 id="consoles">Consoles<a class="anchor" href="#consoles" aria-label="Link to this section">#</a></h2>
     <ul>
     <li><strong>Copy and paste.</strong> Select with the mouse; <strong>Ctrl+C</strong> copies the selection (with nothing selected it stops the program, as usual). <strong>Ctrl+V</strong> pastes; right-click pastes too. While a full-screen program uses the mouse, hold <strong>Shift</strong> to select.</li>
     <li><strong>Pictures for Claude Code.</strong> Copy a screenshot (Win+Shift+S) and press <strong>Ctrl+V</strong> or <strong>Alt+V</strong> in a Claude console.</li>
-    <li><strong>Links and files.</strong> <strong>Ctrl+click</strong> a web link to open it, or a file path (<code>src/main.rs:42</code>) to open the file.</li>
+    <li><strong>Links and files.</strong> <strong>Ctrl+click</strong> a web link to open it, or a file path (<code>src/main.rs:42</code>) to open the file: in VS Code at that line when it's installed, else with its Windows app (Settings → Consoles).</li>
     <li><strong>Find.</strong> <strong>Ctrl+Shift+F</strong> searches everything the console printed. <strong>Enter</strong> goes to older matches, <strong>Shift+Enter</strong> to newer ones, <strong>Esc</strong> closes it.</li>
     <li><strong>Text size.</strong> <strong>Ctrl+=</strong> bigger, <strong>Ctrl+−</strong> smaller, <strong>Ctrl+0</strong> back to normal, or <strong>Ctrl + mouse wheel</strong> (can be turned off in Settings → Consoles). The size of each space or pane can also be set for good in its editor.</li>
     <li><strong>Drop a file</strong> on a console to type its path.</li>
@@ -110,9 +111,18 @@
     <li><strong>Type into several consoles at once:</strong> right-click a tab → <em>Type into all consoles of this space</em> (or pick consoles one by one). A banner says so while it is on.</li>
     <li><strong>Claude Code colors.</strong> A Claude pane's color and the session's <code>/color</code> follow each other: change one and the other changes too.</li>
     </ul>
+    <h2 id="the-bottom-bar">The bottom bar<a class="anchor" href="#the-bottom-bar" aria-label="Link to this section">#</a></h2>
+    <p>The bar under the consoles tells you about the tab in front and about this PC:</p>
+    <ul>
+    <li><strong>The tab:</strong> its icon, name and what it is doing (working, done, quiet, needs you). For a Claude console also its model, a <strong>Context</strong> meter (how full the model's memory is), the tokens used and what the session would cost, estimated from list prices. Click the cost for <strong>Spending</strong>: every Claude console with its model, tokens and cost, and today's total. Local models (Ollama) cost nothing.</li>
+    <li><strong>Other consoles:</strong> the CPU and memory their programs use.</li>
+    <li><strong>On the right:</strong> the space's branch and uncommitted changes, how many consoles need you, today's spending, and this PC's CPU and memory.</li>
+    <li>Turn it off in Settings → Consoles.</li>
+    </ul>
     <h2 id="inbox-and-notifications">Inbox and notifications<a class="anchor" href="#inbox-and-notifications" aria-label="Link to this section">#</a></h2>
     <ul>
     <li><strong>The inbox</strong> (the tray icon in the top bar) lists every console: first the ones that <strong>need you</strong>, then those <strong>working</strong>, then <strong>quiet</strong> and <strong>ended</strong> ones. The orange number on it counts the ones waiting for you. Click a row to jump to that console.</li>
+    <li><strong>Recent</strong>, at the bottom of the inbox, lists the last things consoles wanted (needs you, finished, crashed) with how long ago; click one to go there.</li>
     <li><strong>When does a console need you?</strong> When an agent finished and waits for your next message, rang the bell, sent a notification (Claude Code does), reported it is blocked (see <em>Program status</em> below), or when a pane ended or crashed.</li>
     <li><strong>Notifications.</strong> With AgentDeck in the background, a Windows notification shows up and the taskbar button flashes; click the notification to go straight to that console. A tab that already has its orange dot doesn't notify again until you look. Pause them all from the tray menu.</li>
     <li><strong>Program status (for tool makers).</strong> A program can say how it is with OSC 7501: <code>ESC ] 7501 ; state=working|blocked|done|idle ESC \</code>. <code>blocked</code> = needs you; the others drive the spinner and the check on its tab.</li>
