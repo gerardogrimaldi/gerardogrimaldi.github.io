@@ -89,6 +89,7 @@
     <li><strong>The Overview tab</strong> shows a card per pane: what it runs, its state (running, ready, idle, ended, failed), and ▶ / ■ to start or stop it. <strong>⋯</strong> on a card edits, duplicates or removes the pane.</li>
     <li><strong>Editing.</strong> <em>Edit space</em> and <em>Edit pane</em> open a form with every option: folder, color, icon, environment variables, secrets, the agent and its account (profile), and the startup options below.</li>
     <li><strong>Startup options</strong> (per pane): start automatically, wait for another pane first, wait until it is ready (a port answers, a line appears in its output, or a delay passes), run a command before it, and restart it when it crashes (with a growing wait between tries).</li>
+    <li><strong>Where a pane runs.</strong> <em>Edit pane → Where → Runs on</em>: this PC, another machine over <strong>SSH</strong>, a <strong>WSL</strong> Linux, or a running <strong>Docker</strong> container (its programs run inside it with <code>docker exec</code>; start the container first). <em>Discover → SSH / WSL / Docker</em> lists them, ready to add.</li>
     <li><strong>Finding sessions.</strong> <em>Discover</em> (in Ctrl+K) lists the Claude Code and Codex sessions and Ollama models on this PC, newest first; add one as a pane in one click and it resumes in its folder.</li>
     </ul>
     <h2 id="tabs">Tabs<a class="anchor" href="#tabs" aria-label="Link to this section">#</a></h2>
@@ -114,10 +115,12 @@
     <h2 id="the-bottom-bar">The bottom bar<a class="anchor" href="#the-bottom-bar" aria-label="Link to this section">#</a></h2>
     <p>The bar under the consoles tells you about the tab in front and about this PC:</p>
     <ul>
-    <li><strong>The tab:</strong> its icon, name and what it is doing (working, done, quiet, needs you). For a Claude console also its model, a <strong>Context</strong> meter (how full the model's memory is), the tokens used and what the session would cost, estimated from list prices. Click the cost for <strong>Spending</strong>: every Claude console with its model, tokens and cost, and today's total. Local models (Ollama) cost nothing.</li>
-    <li><strong>Other consoles:</strong> the CPU and memory their programs use.</li>
-    <li><strong>On the right:</strong> the space's branch and uncommitted changes, how many consoles need you, today's spending, and this PC's CPU and memory.</li>
-    <li>Turn it off in Settings → Consoles.</li>
+    <li><strong>The tab:</strong> its icon, name and what it is doing (working, done, quiet, needs you). For a Claude or Codex console also its model, what the session cost (or its tokens), a <strong>Context</strong> meter (how full the model's memory is) and the tokens used. Click the cost for <strong>Spending</strong>: every agent console with its model, tokens and cost, and today's total. Local models (Ollama) cost nothing.</li>
+    <li><strong>Codex</strong> shows its <strong>plan use</strong> instead of dollars: how much of the 5-hour and weekly limits is used (amber past 80 %).</li>
+    <li><strong>Other consoles:</strong> the CPU and memory their programs use. Hover for the last two minutes.</li>
+    <li><strong>On the right:</strong> the space's branch and uncommitted changes, what the agents used today, and this PC's CPU and memory (hover for the last two minutes).</li>
+    <li>When the window is narrow the less important parts are left out (the token count first).</li>
+    <li><strong>Settings → Consoles</strong> turns the bar off, or each part of it: context, tokens, dollars, plan use, git, today, CPU / memory. With <strong>dollars</strong> off the bar counts tokens instead (handy on a subscription, where there is nothing to pay per token).</li>
     </ul>
     <h2 id="inbox-and-notifications">Inbox and notifications<a class="anchor" href="#inbox-and-notifications" aria-label="Link to this section">#</a></h2>
     <ul>
