@@ -175,6 +175,8 @@ PAGE_CSS = """
     .article ol, .article ul { padding-left: 22px; }
     .article li { margin: 6px 0; }
     .article a { color: var(--text); }
+    .article a.btn { text-decoration: none; }
+    .article a.btn-primary { color: #1b1640; }
     .article .crumbs { font-size: 14px; color: var(--muted); }
     .article .crumbs a { color: var(--muted); }
     .article .shot-wide { display: flex; gap: 20px; align-items: center; margin: 22px 0; }
@@ -185,6 +187,17 @@ PAGE_CSS = """
     .article .rate { border-left: 4px solid var(--c, #4cc38a); padding: 2px 0 2px 14px; margin: 18px 0; }
     .article .rate h3 { font-family: Fredoka, system-ui, sans-serif; font-size: 20px; margin: 0; color: var(--text); }
     .article .updated { font-size: 14px; color: var(--muted); }
+    .article code { font-family: Consolas, ui-monospace, monospace; font-size: .92em; background: #23264a; color: var(--text); padding: 1px 6px; border-radius: 6px; }
+    .article pre { background: #1d2040; border: 1px solid #34386a; border-radius: 12px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+    .article pre code { background: none; padding: 0; font-size: 14px; }
+    .article table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+    .article th, .article td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #34386a; color: var(--muted); vertical-align: top; }
+    .article th { color: var(--text); }
+    .article .toc { columns: 2; column-gap: 28px; padding-left: 20px; }
+    .article .toc li { margin: 3px 0; break-inside: avoid; }
+    .article h2 .anchor { opacity: 0; text-decoration: none; margin-left: 8px; font-size: .7em; }
+    .article h2:hover .anchor { opacity: .6; }
+    @media (max-width: 600px) { .article .toc { columns: 1; } }
   </style>
 """
 
@@ -331,9 +344,14 @@ body = """
     <p><img src="/assets/agentdeck.jpg" width="1200" height="582" alt="AgentDeck window with project spaces and pane cards" style="width:100%;height:auto;border-radius:12px;border:2px solid #4a4f7c" loading="lazy" /></p>
     <h2>Why I made it</h2>
     <p>My desktop had turned into a wall of little launcher scripts: one to open a project folder and resume a Claude Code session, another to start a dev server, another for a local model. Each one opened its own console, and I never knew which ones were still running. AgentDeck puts all of that in one place.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="/agentdeck/manual/">Read the manual</a></p>
     <h2>What it does</h2>
     <ul>
       <li><strong>Spaces</strong>: one per project, holding its shells, agents and servers, each with its own folder, color and environment.</li>
+      <li><strong>An inbox for your agents</strong>: every console in one list, the ones waiting for you first, with a spinner on the tab while an agent works and a check when it's done.</li>
+      <li><strong>Tasks</strong>: give an agent its own git worktree on its own branch, then merge it, open a PR or throw it away. Two agents never step on each other's files.</li>
+      <li><strong>Consoles that stay</strong>: close the window or update the app and your consoles keep running; after a reboot they come back, and Claude Code picks up its conversation.</li>
+      <li><strong>Agents driving agents</strong>: one agent can start another, give it a job, wait for it and read the answer.</li>
       <li><strong>Built-in terminals</strong>: every pane runs inside the window, with scrollback, copy and paste, and mouse support.</li>
       <li><strong>Supervision</strong>: start order, dependencies, readiness checks, and automatic restart if something crashes.</li>
       <li><strong>Discovery</strong>: finds the Claude Code and Codex sessions and Ollama models already on your PC and adds them in one click.</li>
@@ -343,8 +361,101 @@ body = """
     </ul>
     <h2>Get it</h2>
     <p>Download the installer from the <a href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">latest release</a>. It installs per user, without administrator rights. The source code, documentation and release notes are on <a href="https://github.com/gerardogrimaldi/AgentDeck" target="_blank" rel="noopener">GitHub</a>.</p>
+    <h2>How to use it</h2>
+    <p>Everything is in the <a href="/agentdeck/manual/">AgentDeck manual</a>: spaces and panes, tabs, the consoles, the inbox, tasks, keyboard shortcuts, settings, and the command line. Inside the app, press F1.</p>
   </main>"""
 urls.append(page("/agentdeck/", "AgentDeck: one window for terminals, AI agents and dev servers — Gerardo Grimaldi", "AgentDeck is a free, open-source Windows app that groups terminals, AI coding agents and dev servers into project spaces, configurable visually, from the CLI or by an AI agent.", "agentdeck.jpg", body))
+
+# ---- AgentDeck manual (tools/agentdeck-manual.md = docs/MANUAL.md of the AgentDeck repo) ----
+import re
+
+GH_DOCS = "https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/"
+
+
+def md_inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*([^*]+)\*(?!\w)", r"<em>\1</em>", t)
+
+    def link(m):
+        text, href = m.group(1), m.group(2)
+        if not href.startswith("http"):
+            href = GH_DOCS + href
+        return f'<a href="{href}" target="_blank" rel="noopener">{text}</a>'
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, t)
+
+
+def md_html(text):
+    out, lines, i = [], text.splitlines(), 0
+    list_tag = None
+
+    def close_list():
+        nonlocal list_tag
+        if list_tag:
+            out.append(f"</{list_tag}>")
+            list_tag = None
+    while i < len(lines):
+        line = lines[i].rstrip()
+        s = line.strip()
+        if not s:
+            close_list(); i += 1; continue
+        if s.startswith("```"):
+            close_list(); code = []; i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i]); i += 1
+            out.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>"); i += 1; continue
+        if s.startswith("|"):
+            close_list(); rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            head, body_rows = rows[0], [r for r in rows[1:] if not all(set(c) <= set("-: ") for c in r)]
+            out.append("<table><thead><tr>" + "".join(f"<th>{md_inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in r) + "</tr>" for r in body_rows) + "</tbody></table>")
+            continue
+        m_ul = re.match(r"^- (.*)", s)
+        m_ol = re.match(r"^\d+\. (.*)", s)
+        if m_ul or m_ol:
+            tag = "ul" if m_ul else "ol"
+            if list_tag != tag:
+                close_list(); out.append(f"<{tag}>"); list_tag = tag
+            item = (m_ul or m_ol).group(1); i += 1
+            while i < len(lines) and lines[i].strip() and lines[i].startswith("  ") and not re.match(r"^\s*(- |\d+\. |\||```)", lines[i]):
+                item += " " + lines[i].strip(); i += 1
+            out.append(f"<li>{md_inline(item)}</li>"); continue
+        close_list(); para = s; i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(r"^\s*(- |\d+\. |\||```|#)", lines[i]):
+            para += " " + lines[i].strip(); i += 1
+        out.append(f"<p>{md_inline(para)}</p>")
+    close_list()
+    return "\n    ".join(out)
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+with open(os.path.join("tools", "agentdeck-manual.md"), encoding="utf-8") as f:
+    manual = f.read()
+parts = re.split(r"(?m)^## ", manual)
+intro = re.sub(r"(?m)^# .*$", "", parts[0]).strip()
+# inside the app it says "press F1"; on the web, say where to get it
+sections = []
+for p in parts[1:]:
+    title, _, text = p.partition("\n")
+    sections.append((title.strip(), text.strip()))
+toc = "".join(f'<li><a href="#{slug(t)}">{html.escape(t)}</a></li>' for t, _ in sections)
+secs = "".join(f'\n    <h2 id="{slug(t)}">{html.escape(t)}<a class="anchor" href="#{slug(t)}" aria-label="Link to this section">#</a></h2>\n    {md_html(x)}' for t, x in sections)
+body = f"""
+  <main class="article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/agentdeck/">AgentDeck</a> › Manual</p>
+    <h1>AgentDeck manual</h1>
+    {md_html(intro)}
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="/agentdeck/">About AgentDeck</a></p>
+    <h2>Contents</h2>
+    <ul class="toc">{toc}</ul>{secs}
+  </main>"""
+urls.append(page("/agentdeck/manual/", "AgentDeck manual — spaces, tabs, consoles, inbox, tasks and shortcuts", "How to use AgentDeck: spaces and panes, tabs, the built-in consoles, the inbox, git worktree tasks, keeping consoles running, keyboard shortcuts, settings and the command line.", "agentdeck.jpg", body))
 
 # ---- About ----
 games_list = "".join(f'<li><a href="/games/{g["slug"]}/"><strong>{g["name"]}</strong></a>: {html.escape(g["tagline"])}</li>' for g in GAMES)

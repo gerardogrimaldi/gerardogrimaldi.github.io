@@ -31,6 +31,8 @@
     .article ol, .article ul { padding-left: 22px; }
     .article li { margin: 6px 0; }
     .article a { color: var(--text); }
+    .article a.btn { text-decoration: none; }
+    .article a.btn-primary { color: #1b1640; }
     .article .crumbs { font-size: 14px; color: var(--muted); }
     .article .crumbs a { color: var(--muted); }
     .article .shot-wide { display: flex; gap: 20px; align-items: center; margin: 22px 0; }
@@ -41,6 +43,17 @@
     .article .rate { border-left: 4px solid var(--c, #4cc38a); padding: 2px 0 2px 14px; margin: 18px 0; }
     .article .rate h3 { font-family: Fredoka, system-ui, sans-serif; font-size: 20px; margin: 0; color: var(--text); }
     .article .updated { font-size: 14px; color: var(--muted); }
+    .article code { font-family: Consolas, ui-monospace, monospace; font-size: .92em; background: #23264a; color: var(--text); padding: 1px 6px; border-radius: 6px; }
+    .article pre { background: #1d2040; border: 1px solid #34386a; border-radius: 12px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+    .article pre code { background: none; padding: 0; font-size: 14px; }
+    .article table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+    .article th, .article td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #34386a; color: var(--muted); vertical-align: top; }
+    .article th { color: var(--text); }
+    .article .toc { columns: 2; column-gap: 28px; padding-left: 20px; }
+    .article .toc li { margin: 3px 0; break-inside: avoid; }
+    .article h2 .anchor { opacity: 0; text-decoration: none; margin-left: 8px; font-size: .7em; }
+    .article h2:hover .anchor { opacity: .6; }
+    @media (max-width: 600px) { .article .toc { columns: 1; } }
   </style>
 </head>
 <body>

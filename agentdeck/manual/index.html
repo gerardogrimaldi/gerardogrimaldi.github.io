@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AgentDeck manual — spaces, tabs, consoles, inbox, tasks and shortcuts</title>
+  <meta name="description" content="How to use AgentDeck: spaces and panes, tabs, the built-in consoles, the inbox, git worktree tasks, keeping consoles running, keyboard shortcuts, settings and the command line." />
+  <meta name="theme-color" content="#161828" />
+  <link rel="canonical" href="https://gerardogrimaldi.com/agentdeck/manual/" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://gerardogrimaldi.com/agentdeck/manual/" />
+  <meta property="og:title" content="AgentDeck manual — spaces, tabs, consoles, inbox, tasks and shortcuts" />
+  <meta property="og:description" content="How to use AgentDeck: spaces and panes, tabs, the built-in consoles, the inbox, git worktree tasks, keeping consoles running, keyboard shortcuts, settings and the command line." />
+  <meta property="og:image" content="https://gerardogrimaldi.com/assets/agentdeck.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=12" />
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9034277405854547" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034277405854547" crossorigin="anonymous"></script>
+
+  <style>
+    .article { max-width: 780px; margin: 0 auto; padding: 28px 20px 56px; line-height: 1.7; }
+    .article h1 { font-family: Fredoka, system-ui, sans-serif; font-size: clamp(34px, 7vw, 52px); line-height: 1.1; margin: 6px 0 10px; }
+    .article h2 { font-family: Fredoka, system-ui, sans-serif; font-size: 24px; margin: 32px 0 8px; }
+    .article p, .article li { color: var(--muted); font-size: 17px; }
+    .article strong { color: var(--text); }
+    .article .lead { font-size: 20px; color: var(--text); }
+    .article ol, .article ul { padding-left: 22px; }
+    .article li { margin: 6px 0; }
+    .article a { color: var(--text); }
+    .article a.btn { text-decoration: none; }
+    .article a.btn-primary { color: #1b1640; }
+    .article .crumbs { font-size: 14px; color: var(--muted); }
+    .article .crumbs a { color: var(--muted); }
+    .article .shot-wide { display: flex; gap: 20px; align-items: center; margin: 22px 0; }
+    .article .shot-wide > div { flex: 1; min-width: 0; }
+    .article .shot-wide img { width: 220px; max-width: 42vw; height: auto; aspect-ratio: 1 / 2; object-fit: cover; border-radius: 26px; border: 6px solid #2a2d55; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+    .article .shot-wide .facts { margin: 0; }
+    .article .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 8px; }
+    .article .rate { border-left: 4px solid var(--c, #4cc38a); padding: 2px 0 2px 14px; margin: 18px 0; }
+    .article .rate h3 { font-family: Fredoka, system-ui, sans-serif; font-size: 20px; margin: 0; color: var(--text); }
+    .article .updated { font-size: 14px; color: var(--muted); }
+    .article code { font-family: Consolas, ui-monospace, monospace; font-size: .92em; background: #23264a; color: var(--text); padding: 1px 6px; border-radius: 6px; }
+    .article pre { background: #1d2040; border: 1px solid #34386a; border-radius: 12px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+    .article pre code { background: none; padding: 0; font-size: 14px; }
+    .article table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+    .article th, .article td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #34386a; color: var(--muted); vertical-align: top; }
+    .article th { color: var(--text); }
+    .article .toc { columns: 2; column-gap: 28px; padding-left: 20px; }
+    .article .toc li { margin: 3px 0; break-inside: avoid; }
+    .article h2 .anchor { opacity: 0; text-decoration: none; margin-left: 8px; font-size: .7em; }
+    .article h2:hover .anchor { opacity: .6; }
+    @media (max-width: 600px) { .article .toc { columns: 1; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Gerardo Grimaldi, home">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Gerardo Grimaldi</span>
+    </a>
+    <nav class="nav">
+      <a href="/#projects">Projects</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+
+  <main class="article">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/agentdeck/">AgentDeck</a> › Manual</p>
+    <h1>AgentDeck manual</h1>
+    <p>AgentDeck keeps your terminals, coding agents and dev servers together, one <strong>space</strong> per project. This manual covers everything you can do in the window; the command line and the MCP server for agents are at the end. Inside AgentDeck press <strong>F1</strong> (or the <strong>?</strong> in the top bar) to read it, and <strong>Ctrl+K</strong> finds any section by name.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="/agentdeck/">About AgentDeck</a></p>
+    <h2>Contents</h2>
+    <ul class="toc"><li><a href="#getting-started">Getting started</a></li><li><a href="#spaces-and-panes">Spaces and panes</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#consoles">Consoles</a></li><li><a href="#inbox-and-notifications">Inbox and notifications</a></li><li><a href="#tasks-worktrees">Tasks (worktrees)</a></li><li><a href="#keeping-consoles-running">Keeping consoles running</a></li><li><a href="#moving-around">Moving around</a></li><li><a href="#settings-and-looks">Settings and looks</a></li><li><a href="#command-line">Command line</a></li><li><a href="#agents-driving-agents">Agents driving agents</a></li></ul>
+    <h2 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
+    <ol>
+    <li><strong>Make a space.</strong> Click <strong>+</strong> next to <em>Spaces</em> in the sidebar. Give it a name, the project's folder and a color.</li>
+    <li><strong>Add panes.</strong> A pane is one program: a shell, an agent (Claude Code, Codex, Claude with an Ollama model) or a server such as <code>npm run dev</code>. In the space, click <strong>+ Add pane</strong>.</li>
+    <li><strong>Start it.</strong> <strong>Start</strong> at the top of the space starts every pane in order; <strong>▶</strong> on a pane's card starts just that one. Each running pane gets a tab with its console.</li>
+    <li><strong>Come back to it.</strong> Spaces and panes are saved in <code>Documents\AgentDeck\agentdeck.toml</code>, so they survive reinstalling. Already have <code>.bat</code> launchers? Drop them on the window to import them.</li>
+    </ol>
+    <h2 id="spaces-and-panes">Spaces and panes<a class="anchor" href="#spaces-and-panes" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li><strong>The sidebar</strong> lists your spaces. Click one to open it; drag to reorder; right-click for <em>Edit space</em>, <em>Duplicate</em>, <em>New task…</em> and more. A number beside a space is how many of its panes are running; an orange dot means one of them needs you.</li>
+    <li><strong>The Overview tab</strong> shows a card per pane: what it runs, its state (running, ready, idle, ended, failed), and ▶ / ■ to start or stop it. <strong>⋯</strong> on a card edits, duplicates or removes the pane.</li>
+    <li><strong>Editing.</strong> <em>Edit space</em> and <em>Edit pane</em> open a form with every option: folder, color, icon, environment variables, secrets, the agent and its account (profile), and the startup options below.</li>
+    <li><strong>Startup options</strong> (per pane): start automatically, wait for another pane first, wait until it is ready (a port answers, a line appears in its output, or a delay passes), run a command before it, and restart it when it crashes (with a growing wait between tries).</li>
+    <li><strong>Finding sessions.</strong> <em>Discover</em> (in Ctrl+K) lists the Claude Code and Codex sessions and Ollama models on this PC, newest first; add one as a pane in one click and it resumes in its folder.</li>
+    </ul>
+    <h2 id="tabs">Tabs<a class="anchor" href="#tabs" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li>Every running pane has a <strong>tab</strong>. Click to show it, <strong>×</strong> to close it (a running program gets Ctrl+C first). <strong>Drag</strong> a tab to reorder it, or drop it on the console to show two side by side.</li>
+    <li><strong>Ctrl+Tab / Ctrl+Shift+Tab</strong> go to the next / previous tab; <strong>Ctrl+Shift+PageUp / PageDown</strong> move the tab you are on.</li>
+    <li><strong>Too many tabs?</strong> The ones that don't fit fade out at the edge with a count (<em>‹ 3</em>, <em>5 ›</em>). Scroll the tabs with the <strong>mouse wheel</strong>, or click the count.</li>
+    <li><strong>On an agent's tab</strong> a small spinner means it is working; a check means it finished (orange until you look). An orange dot means it needs you.</li>
+    <li><strong>Right-click a tab</strong> for: <em>Find…</em>, <em>Save output…</em>, <em>Restart</em>, <em>Close other tabs</em>, and typing into several consoles at once.</li>
+    </ul>
+    <h2 id="consoles">Consoles<a class="anchor" href="#consoles" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li><strong>Copy and paste.</strong> Select with the mouse; <strong>Ctrl+C</strong> copies the selection (with nothing selected it stops the program, as usual). <strong>Ctrl+V</strong> pastes; right-click pastes too. While a full-screen program uses the mouse, hold <strong>Shift</strong> to select.</li>
+    <li><strong>Pictures for Claude Code.</strong> Copy a screenshot (Win+Shift+S) and press <strong>Ctrl+V</strong> or <strong>Alt+V</strong> in a Claude console.</li>
+    <li><strong>Links and files.</strong> <strong>Ctrl+click</strong> a web link to open it, or a file path (<code>src/main.rs:42</code>) to open the file.</li>
+    <li><strong>Find.</strong> <strong>Ctrl+Shift+F</strong> searches everything the console printed. <strong>Enter</strong> goes to older matches, <strong>Shift+Enter</strong> to newer ones, <strong>Esc</strong> closes it.</li>
+    <li><strong>Text size.</strong> <strong>Ctrl+=</strong> bigger, <strong>Ctrl+−</strong> smaller, <strong>Ctrl+0</strong> back to normal, or <strong>Ctrl + mouse wheel</strong> (can be turned off in Settings → Consoles). The size of each space or pane can also be set for good in its editor.</li>
+    <li><strong>Drop a file</strong> on a console to type its path.</li>
+    <li><strong>Save the output</strong> of a console to a file: right-click its tab → <em>Save output…</em>.</li>
+    <li><strong>Type into several consoles at once:</strong> right-click a tab → <em>Type into all consoles of this space</em> (or pick consoles one by one). A banner says so while it is on.</li>
+    <li><strong>Claude Code colors.</strong> A Claude pane's color and the session's <code>/color</code> follow each other: change one and the other changes too.</li>
+    </ul>
+    <h2 id="inbox-and-notifications">Inbox and notifications<a class="anchor" href="#inbox-and-notifications" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li><strong>The inbox</strong> (the tray icon in the top bar) lists every console: first the ones that <strong>need you</strong>, then those <strong>working</strong>, then <strong>quiet</strong> and <strong>ended</strong> ones. The orange number on it counts the ones waiting for you. Click a row to jump to that console.</li>
+    <li><strong>When does a console need you?</strong> When an agent finished and waits for your next message, rang the bell, sent a notification (Claude Code does), reported it is blocked (see <em>Program status</em> below), or when a pane ended or crashed.</li>
+    <li><strong>Notifications.</strong> With AgentDeck in the background, a Windows notification shows up and the taskbar button flashes; click the notification to go straight to that console. A tab that already has its orange dot doesn't notify again until you look. Pause them all from the tray menu.</li>
+    <li><strong>Program status (for tool makers).</strong> A program can say how it is with OSC 7501: <code>ESC ] 7501 ; state=working|blocked|done|idle ESC \</code>. <code>blocked</code> = needs you; the others drive the spinner and the check on its tab.</li>
+    </ul>
+    <h2 id="tasks-worktrees">Tasks (worktrees)<a class="anchor" href="#tasks-worktrees" aria-label="Link to this section">#</a></h2>
+    <p>A <strong>task</strong> gives an agent its own copy of the repo on its own branch, so two agents never edit the same files.</p>
+    <ol>
+    <li>Right-click a space whose folder is a git repo (or use its <strong>⋯</strong>) → <strong>New task…</strong>.</li>
+    <li>Give it a name, the branch to start from, and Claude, Codex or a shell, with an optional first message. AgentDeck makes a folder beside the repo on the branch <code>task/&lt;name&gt;</code> and starts the agent there.</li>
+    <li>The task sits <strong>under its space</strong> in the sidebar with its branch, the lines changed (<code>+4 −1</code>) and what its agent is doing. Double-click the space to hide or show its tasks.</li>
+    <li><strong>Right-click the task</strong> to <em>Open in VS Code</em>, <em>Merge into its branch…</em>, <em>Push and open a PR…</em>, open a <em>New console in this task</em>, or discard it. Merging and discarding ask first; a merge with uncommitted work or conflicts changes nothing.</li>
+    </ol>
+    <h2 id="keeping-consoles-running">Keeping consoles running<a class="anchor" href="#keeping-consoles-running" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li>Consoles run in a small background process, so they <strong>outlive the window</strong>. Closing AgentDeck asks what to do; <strong>Keep them running</strong> leaves them working, and they come back in their tabs, with their history, when you open AgentDeck again.</li>
+    <li><strong>Updates</strong> restart AgentDeck the same way: keep the consoles and they carry on.</li>
+    <li><strong>After a restart of the PC</strong> the consoles that were open open again; Claude Code panes resume the conversation they had.</li>
+    <li>To choose for good, Settings → Startup → <em>When AgentDeck closes</em>: keep running, stop all, or ask.</li>
+    </ul>
+    <h2 id="moving-around">Moving around<a class="anchor" href="#moving-around" aria-label="Link to this section">#</a></h2>
+    <table><thead><tr><th>Keys</th><th>What</th></tr></thead><tbody><tr><td>Ctrl+K</td><td>search and run anything (spaces, panes, actions, this manual)</td></tr><tr><td>Ctrl+Alt+Space</td><td>show or hide AgentDeck from anywhere in Windows (changeable in Settings)</td></tr><tr><td>Ctrl+↓ / Ctrl+↑</td><td>next / previous space</td></tr><tr><td>Ctrl+1 … 9</td><td>go to space 1 … 9</td></tr><tr><td>Ctrl+Backtick</td><td>back to the previous space</td></tr><tr><td>Ctrl+Tab / Ctrl+Shift+Tab</td><td>next / previous tab</td></tr><tr><td>Ctrl+Shift+PageUp / PageDown</td><td>move the tab left / right</td></tr><tr><td>Ctrl+Shift+F</td><td>find in the console</td></tr><tr><td>Ctrl+= / Ctrl+− / Ctrl+0</td><td>console text bigger / smaller / normal</td></tr><tr><td>F1</td><td>this manual</td></tr></tbody></table>
+    <p>The keyboard button in the top bar shows these too. <strong>The space switcher</strong> (Ctrl+Alt+Space) lists your spaces by recent use: Enter opens one, → shows its tabs.</p>
+    <h2 id="settings-and-looks">Settings and looks<a class="anchor" href="#settings-and-looks" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li><strong>Settings</strong> (the gear at the bottom of the sidebar): launch with Windows, start minimized, close to the tray, what happens when AgentDeck opens (nothing, autostart, restore what was running) and closes, the show/hide key, background consoles, Ctrl+wheel text size, updates, and the default shell.</li>
+    <li><strong>Themes.</strong> Built in: midnight (default), daylight, ember, forest, neon and high-contrast. The theme editor changes any color, font, corner and spacing live; themes are files in <code>Documents\AgentDeck\themes</code> and reload when changed. <strong>Density</strong> (compact, comfortable, spacious) sizes the whole window.</li>
+    <li><strong>The tray icon</strong> shows or hides the window, starts and stops spaces, pauses notifications and quits.</li>
+    <li><strong>Updates</strong> are offered once a day from the status bar (or <code>agentdeck update</code>); every download is checked against its published SHA-256.</li>
+    <li><strong>When something is wrong:</strong> <em>Doctor</em> (in Ctrl+K) checks the programs your panes need, their folders and recent errors; <em>Open logs</em> shows what ran and how it ended.</li>
+    </ul>
+    <h2 id="command-line">Command line<a class="anchor" href="#command-line" aria-label="Link to this section">#</a></h2>
+    <p>Everything the window does is also a command, and every command takes <code>--json</code>:</p>
+    <pre><code>agentdeck space add web --name &quot;Web&quot; --folder ~\code\web --color &quot;#1565C0&quot;
+agentdeck pane add web api --command &quot;npm run dev&quot; --autostart --restart on-failure
+agentdeck pane add web ai --agent claude
+agentdeck start web            agentdeck stop web            agentdeck status
+agentdeck set web/api startup.ready.port=3000
+agentdeck import launcher.bat --write
+agentdeck discover             agentdeck doctor              agentdeck update
+agentdeck manual [topic]       this manual in the terminal</code></pre>
+    <p>Full reference: <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/AI-INTERFACE.md" target="_blank" rel="noopener">AI-INTERFACE.md</a>, <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/CONFIG.md" target="_blank" rel="noopener">CONFIG.md</a>, <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/STARTUP.md" target="_blank" rel="noopener">STARTUP.md</a>, <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/THEMING.md" target="_blank" rel="noopener">THEMING.md</a>.</p>
+    <h2 id="agents-driving-agents">Agents driving agents<a class="anchor" href="#agents-driving-agents" aria-label="Link to this section">#</a></h2>
+    <p>An agent in one console can hand work to another and read the answer, with or without the window open:</p>
+    <pre><code>agentdeck console start web/review --prompt &quot;review src/api.rs; say DONE when finished&quot;
+agentdeck console wait web/review --quiet 8s --lines 80
+agentdeck console send web/review &quot;also check the tests&quot;
+agentdeck console read web/review --lines 40
+agentdeck console list</code></pre>
+    <p><code>wait</code> returns when the console has printed nothing for the quiet time (done, or waiting for input) or ended. Every console knows its own name in <code>AGENTDECK_CONSOLE</code>.</p>
+    <p><strong>MCP server.</strong> Register it once (<code>claude mcp add agentdeck -- agentdeck mcp</code>) and agents can read and change spaces, panes and themes, start and stop panes, create tasks, read output, and drive other consoles (<code>start_in_background</code>, <code>send_to_pane</code>, <code>wait_for_pane</code>), plus <code>get_manual</code> to read this manual.</p>
+  </main>
+  <footer class="foot">
+    <p>© 2026 Gerardo Grimaldi</p>
+    <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+</body>
+</html>
