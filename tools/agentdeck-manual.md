@@ -163,9 +163,8 @@ serves a small web page, and the phone opens it in its browser.
   so it works while the window is closed.
 - **Network:** *Tailscale* (recommended: only your own devices reach it, from anywhere, encrypted;
   needs Tailscale on the PC and the phone), *Local Wi-Fi* (plain HTTP: anyone on that network
-  could read what the phone sends, including its login) or *Both*. Settings asks you to confirm
-  before it turns Wi-Fi on. At home Tailscale connects straight over your own network, so it is
-  just as fast: Wi-Fi is only worth it where you cannot use Tailscale.
+  could read what the phone sends, including its login) or *Both* (Wi-Fi at home with no VPN to
+  turn on, Tailscale away from home). Settings asks you to confirm before it turns Wi-Fi on.
 - **Pair a phone once:** Settings → Phone → **Pair a phone**, scan the QR code with the phone's
   camera, or type the **6-digit code** shown under it (the Home Screen copy of the page can't scan: a
   scan opens Safari). The code works once, for five minutes, and five wrong tries throw it away. The phone keeps a long random token; only a
@@ -179,21 +178,39 @@ serves a small web page, and the phone opens it in its browser.
   buttons (on an iPhone: Share, then *Add to Home Screen*). It then opens full screen, like an app.
   A phone only shows its own install question for secure (HTTPS) pages, which this is not, so
   the page asks in its own words. *Not now* hides it for good.
-  A Home Screen copy has its own storage, so it needs its own login. Add it from a Safari that is
-  already paired (tap *Show me how* first): the page asks the PC for a **one-time code** (good for
-  two minutes, renewed while the steps are open) and keeps it in the address the icon saves. The
-  copy trades the code for a login of its own the first time it opens, so it appears as its own
-  phone in Settings (*Name (Home Screen)*) and can be revoked on its own. Your Safari login is never
-  put in the address, and what the icon keeps is a used-up code. If the copy ever asks to pair, type
-  a fresh 6-digit code in it. Add it from the **Tailscale** address, so it opens anywhere.
+  On an iPhone a Home Screen copy has its own storage, so it needs its own login. Add it from a
+  Safari that is already paired, whichever way you add it (Share → *Add to Home Screen*, with or
+  without *Show me how*): while the page is open the PC gives it a **one-time code** (good for half an
+  hour, renewed every ten minutes and whenever you come back to the page) and the page keeps it in
+  its address, which is what the icon saves. The copy trades the code for a login of its own the first
+  time it opens, so it appears as its own phone in Settings (*Name (Home Screen)*) and can be
+  revoked on its own. A code works only once, so a second icon needs the page to be shown again
+  first (it fetches a new code by itself). Your Safari login is never put in the address, and what
+  the icon keeps is a used-up code. If the copy ever asks to pair (the icon was opened after the
+  half hour, or the code was already used), type a fresh 6-digit code in it. Android needs none of
+  this: its home-screen app shares the browser's login.
+  **Start from the Wi-Fi address.** At home it needs no VPN. The icon opens the address the page was
+  at when it was added, but **the phone keeps the page for a week** (the page and its icon images,
+  nothing else), so an icon that has been opened once with a working connection starts even when
+  that address does not answer (you are away from home, the PC's Wi-Fi address changed, the VPN is
+  off), and then uses whichever of the PC's addresses works, or shows *Can't reach your PC*, instead
+  of a black screen. The page compares its version with the PC's and renews itself when the PC
+  has a newer one. If the phone dropped its kept copy (little storage, a week without opening it) a
+  dead address still gives Safari's own error, and the icon needs one working open to be kept again.
+  Pulling the open page down to reload checks that its address still answers; if not, and another
+  one does, it goes there with the login instead of ending on Safari's error page, and if nothing
+  answers it shows the *Can't reach your PC* screen. Safari labels every `http://` page *Not
+  Secure*: over Tailscale the traffic is encrypted by Tailscale itself anyway, over Wi-Fi it is not.
 - **Which address the phone uses.** The PC tells a paired phone all its addresses (Tailscale and
-  Wi-Fi) and its own id. On opening, the phone asks each one "are you there?" and uses Tailscale when it
-  answers (encrypted) and Wi-Fi otherwise; if the connection drops later (you left home) it switches
-  by itself. It only trusts an address that answers with the PC's id, so an address that has since
+  Wi-Fi) and its own id. On opening, the phone asks each one "are you there?" and uses the Wi-Fi one when it
+  answers (at home, no VPN needed) and Tailscale otherwise; if the connection drops later (you left home) it switches
+  by itself. When the phone changes network (Wi-Fi to mobile data, say) or you come back to the page,
+  it looks for the PC again at once, and a request that gets no answer within a few seconds is given
+  up on instead of waiting for ever. It only trusts an address that answers with the PC's id, so an address that has since
   gone to another device is ignored and the phone's login is never sent to it. The phone asks the PC
   for its addresses again every minute, so a changed one is picked up. If none of the stored ones
   answers, it uses the address the page was opened from. The **⋯** menu lets you force *Wi-Fi only* or
-  *Tailscale only*. Add the page to the Home Screen from the Tailscale address, so it opens anywhere.
+  *Tailscale only*.
 - **When the PC does not answer** (AgentDeck closed or asleep, the Phone switch off, Tailscale off,
   another network), the page shows a *Can't reach your PC* screen with what to check and the
   addresses it tried, retries by itself every few seconds, and goes back to your consoles when
