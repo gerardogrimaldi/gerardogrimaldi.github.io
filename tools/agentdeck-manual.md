@@ -45,6 +45,32 @@ bar) to read it, and **Ctrl+K** finds any section by name.
   **SSH**, a **WSL** Linux, or a running **Docker** container (its programs run inside it
   with `docker exec`; start the container first). *Discover → SSH / WSL / Docker* lists
   them, ready to add.
+- **SSH panes that survive a dropped connection.** For an SSH pane, *Survive drops* runs it inside
+  `tmux` on the server (tmux must be installed there). If the connection drops, a laptop sleeps or
+  the Wi-Fi changes, the program keeps running on the server and AgentDeck reconnects by itself and
+  attaches to the same session (it keeps trying for as long as it takes; `⋯` on the card or Stop
+  ends it). Ending the program on the server ends the pane. Scrollback is tmux's (Ctrl+B then `[`).
+  From the command line: `agentdeck set web/box remote.persist=true`.
+- **Port forwards.** *Edit space → Port forwards* keeps a port of this PC pointed at a port on
+  another machine over ssh: the dev server of a VPS as `localhost:5173` here. Each row is the ssh
+  host (`user@host` or a name from your ssh config), the local port and what it reaches
+  (`host:port`, or just the port for `localhost` on the server). A forward is a small pane
+  (`fwd-5173`) that starts with the space, starts again when the connection drops (it notices a dead
+  link within about a minute) and shows as ready when the local port answers. From the command
+  line: `agentdeck forward add web --ssh dev@vps --local 5173`, `forward list`, `forward rm web 5173`.
+  It uses the `ssh` that comes with Windows; if the key has a passphrase, type it in the pane.
+- **Templates.** *New space → Start from* offers a template: **Node project** (dev server, test
+  watcher, Claude Code, shell), **Python project**, **Rust project**, **Two agents** (Claude Code
+  and Codex), or one of your own. Its panes come with the space; you set the name and folder.
+  *Edit space → Save as template* keeps a space (without anything personal) as one of your own
+  (they live in `Documents\AgentDeck\templates`, one file each).
+- **Sharing a space as a file.** *Edit space → Share this space…* writes the space as a file to give
+  to someone, or to carry to another PC. Left out: secrets (`env_from`, and variables named like a
+  key, token or password), Claude / Codex session ids, the git identity and SSH key, the link to a
+  git worktree, and your user folder (written as `~`). Profiles stay as empty names to fill in on the
+  other side. It says what it left out. Drop the file on the AgentDeck window, or run
+  `agentdeck space import <file>`, and it is added (a taken id gets -2, -3…). Check its folder and
+  its profiles before you use it. The same from the command line: `agentdeck space export <id>`.
 - **Finding sessions.** *Discover* (in Ctrl+K) lists the Claude Code and Codex sessions and
   Ollama models on this PC, newest first; add one as a pane in one click and it resumes in
   its folder.
@@ -109,6 +135,15 @@ The bar under the consoles tells you about the tab in front and about this PC:
 - **The inbox** (the tray icon in the top bar) lists every console: first the ones that
   **need you**, then those **working**, then **quiet** and **ended** ones. The orange number
   on it counts the ones waiting for you. Click a row to jump to that console.
+- **The board** (Ctrl+Shift+B, or "Board" in Ctrl+K; Settings → Consoles can make the inbox button open it instead of the list) shows
+  every open console as a card in the column of what it needs from you: **Needs you**, **Working**
+  and **Done** (quiet or ended; an ended one that failed says so in red). It lists agents only by
+  default; untick *Only agents* to see servers and shells too. Click a card to go to that console;
+  *Back to the spaces* (or the same keys) returns.
+  A single space can be seen the same way: on its Overview, **View: Cards / Board** (small switch
+  above the panes; remembered, also "Show panes as a board or as cards" in Ctrl+K) swaps the pane
+  cards for the board, with a fourth column, **Not running**, for the panes that are stopped (click
+  one to start it). Cards stays the default.
 - **Recent**, at the bottom of the inbox, lists the last things consoles wanted (needs you,
   finished, crashed) with how long ago; click one to go there.
 - **When does a console need you?** When an agent finished and waits for your next
@@ -150,6 +185,13 @@ edit the same files.
   folder, otherwise by its id. A pane with its own `resume` in the config keeps that one.
 - To choose for good, Settings → Startup → *When AgentDeck closes*: keep running, stop all,
   or ask.
+- **From another terminal.** `agentdeck console attach web/api` takes the console over in the
+  terminal you run it in (Windows Terminal, PowerShell, cmd): it redraws the screen, shows what the
+  console prints and sends what you type, resizing with the terminal. **Ctrl+\** lets go (the
+  terminal comes back as it was), and the console keeps running. Only one viewer has a console at a
+  time: the AgentDeck window lets go while you are in and takes it back by itself when you let go (if
+  the window or another terminal takes it, you are told and dropped). It needs the AgentDeck
+  console process to be running, which it is while AgentDeck is open.
 
 ## Phone
 
@@ -229,6 +271,8 @@ serves a small web page, and the phone opens it in its browser.
 | Keys | What |
 |---|---|
 | Ctrl+K | search and run anything (spaces, panes, actions, this manual) |
+| Ctrl+Shift+B | the board: agents in columns by what they need from you |
+| Ctrl+B | show or hide the sidebar |
 | Ctrl+Alt+Space | show or hide AgentDeck from anywhere in Windows (changeable in Settings) |
 | Ctrl+↓ / Ctrl+↑ | next / previous space |
 | Ctrl+1 … 9 | go to space 1 … 9 |
@@ -239,8 +283,16 @@ serves a small web page, and the phone opens it in its browser.
 | Ctrl+= / Ctrl+− / Ctrl+0 | console text bigger / smaller / normal |
 | F1 | this manual |
 
-The keyboard button in the top bar shows these too. **The space switcher** (Ctrl+Alt+Space)
+The **?** button in the top bar shows these too (and opens the manual). **The space switcher** (Ctrl+Alt+Space)
 lists your spaces by recent use: Enter opens one, → shows its tabs.
+
+**Changing the keys.** Settings → Keyboard shortcuts lists every action above (except the
+Ctrl+Alt+Space hotkey, which has its own setting): click one, press the new keys, Esc cancels. *Off*
+turns an action off, *Reset* brings the usual keys back. Keys already used by another action are
+refused, and a letter or digit needs Ctrl or Alt (only F1…F12 can be used alone, so typing is never
+taken). "Go to space 1…9" is one setting: its modifiers go with the keys 1 to 9. In the config
+file it is `[settings.shortcuts]` (only the ones you change), or from the command line:
+`agentdeck set settings shortcuts.next_tab=Ctrl+J`.
 
 ## Settings and looks
 
@@ -256,6 +308,10 @@ lists your spaces by recent use: Enter opens one, → shows its tabs.
   notifications and quits.
 - **Updates** are offered once a day from the status bar (or `agentdeck update`); every
   download is checked against its published SHA-256.
+- **The same config on several PCs.** `agentdeck sync use <folder>` keeps the config file, themes
+  and templates in a folder that OneDrive, Dropbox or git syncs; the state of the console process and
+  the phone page, the logs and the backups stay on each PC. Details in [CONFIG.md](CONFIG.md); write
+  folders as `~\code\api` or `%PROJECTS%\api` so they fit every PC.
 - **When something is wrong:** *Doctor* (in Ctrl+K) checks the programs your panes need,
   their folders and recent errors; *Open logs* shows what ran and how it ended.
 
@@ -267,6 +323,10 @@ Everything the window does is also a command, and every command takes `--json`:
 agentdeck space add web --name "Web" --folder ~\code\web --color "#1565C0"
 agentdeck pane add web api --command "npm run dev" --autostart --restart on-failure
 agentdeck pane add web ai --agent claude
+agentdeck space add shop --template node --folder ~\code\shop     agentdeck template list
+agentdeck forward add web --ssh dev@vps --local 5173   agentdeck forward list | rm web 5173
+agentdeck space export web -o web.toml       agentdeck space import web.toml --folder ~\code\web
+agentdeck template save web "Web stack"      agentdeck template rm "Web stack"
 agentdeck start web            agentdeck stop web            agentdeck status
 agentdeck set web/api startup.ready.port=3000
 agentdeck import launcher.bat --write
@@ -285,6 +345,7 @@ window open:
 
 ```
 agentdeck console start web/review --prompt "review src/api.rs; say DONE when finished"
+agentdeck console attach web/review            take it over in this terminal (Ctrl+\ lets go)
 agentdeck console wait web/review --quiet 8s --lines 80
 agentdeck console send web/review "also check the tests"
 agentdeck console read web/review --lines 40
