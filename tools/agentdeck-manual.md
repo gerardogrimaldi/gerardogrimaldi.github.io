@@ -10,7 +10,7 @@ bar) to read it, and **Ctrl+K** finds any section by name.
 1. **Make a space.** Click **+** next to *Spaces* in the sidebar. Give it a name, the
    project's folder and a color.
 2. **Add panes.** A pane is one program: a shell, an agent (Claude Code, Codex, Claude with
-   an Ollama model) or a server such as `npm run dev`. In the space, click **+** (in an empty space it opens the new pane form straight away, and the page offers one-click starts: Claude Code, Codex, Shell or a dev server).
+   an Ollama model) or a server such as `npm run dev`. In the space, click **+** at the end of the tabs: under *New* it makes a pane in a click and starts it (the panes you already have are one line below, *Open a pane*): **Terminal**, **Claude Code**, **Codex**, or **SSH** (type `user@host`, or a name from your ssh config, and press Enter or *Connect*). *New pane…* (the first line) opens the full form, which begins with a **Start from** list (Claude Code, Terminal, SSH, Codex, Dev server and your own entries) that fills it in for you. The menu always has Claude Code, Terminal and the SSH box. **Settings → The + menu** adds your own after them: a name, what it makes (a terminal, Claude Code, Codex, a command, or an SSH machine), an icon, and the command or machine. They are `[[settings.quick_add]]` in the config (see CONFIG.md). An empty space also offers one-click starts on its page.
 3. **Start it.** **Start** at the top of the space starts every pane in order; **▶** on a
    pane's card starts just that one. Each running pane gets a tab with its console.
 4. **Come back to it.** Spaces and panes are saved in `Documents\AgentDeck\agentdeck.toml`,
@@ -30,6 +30,9 @@ bar) to read it, and **Ctrl+K** finds any section by name.
 - **Editing.** *Edit space* and *Edit pane* open a form with every option: folder, color,
   icon, environment variables, secrets, the agent and its account (profile), and the
   startup options below.
+  The **⋯** menu on a pane's card also has *Duplicate* and **Delete pane…**, which asks before
+  it removes the pane from the space (a running one is stopped and its tab closed; the pane's
+  folder and files are not touched, and panes that waited for it stop waiting).
 - **Accounts per space.** *Edit space → Accounts* sets who the space works as. **Agent account**
   picks a profile (a named set of variables such as `CLAUDE_CONFIG_DIR` for a Claude login or
   `CODEX_HOME` for a Codex one) that all the space's panes use, so one space can use your work
@@ -37,7 +40,14 @@ bar) to read it, and **Ctrl+K** finds any section by name.
   SSH key and GitHub login folder** make every commit and push from the space come from that
   identity (the key file and the `gh` login stay where they are; nothing secret is saved in the
   config). A task (worktree) of the space uses the same ones. Panes over SSH, WSL or Docker
-  don't get them.
+  don't get them. **Settings → Accounts** lists your accounts (the profiles that name a Claude or
+  Codex login folder) with who is logged in to each (the email only); **Add account…** makes a new
+  login folder and opens a terminal to log in to it (Claude: type `/login` there), **Log in to
+  Claude / Codex** does it again. The space header and the bottom bar show the account the space or
+  pane runs as ("work · me@example.com"). If the space has a GitHub login folder and its repo
+  belongs to a different GitHub owner, the header says "other account's repo" (an organization you
+  belong to looks the same, so it is a hint). **New task** lets you pick the account for that task
+  (`agentdeck task new … --account <name>`).
 - **Startup options** (per pane): start automatically, wait for another pane first, wait
   until it is ready (a port answers, a line appears in its output, or a delay passes), run a
   command before it, and restart it when it crashes (with a growing wait between tries).
@@ -87,7 +97,11 @@ bar) to read it, and **Ctrl+K** finds any section by name.
 - **On an agent's tab** a small spinner means it is working; a check means it finished
   (orange until you look). An orange dot means it needs you.
 - **Right-click a tab** for: *Find…*, *Save output…*, *Rename…*, *Restart*, *Close other
-  tabs*, and typing into several consoles at once.
+  tabs*, *Open in its own window*, *Move to space*, and typing into several consoles at once.
+  **Its own window** puts that console in a window of its own (a normal window: put it on another
+  monitor, resize it); the tab says so and has *Bring it back to this tab*, and closing the window
+  does the same. **Move to space** moves the pane to another space (a running one is stopped and
+  started again there; what it waited for stays behind; `agentdeck pane move <space>/<pane> <to>`).
 
 ## Consoles
 
@@ -106,6 +120,10 @@ bar) to read it, and **Ctrl+K** finds any section by name.
   or pane can also be set for good in its editor.
 - **Drop a file** on a console to type its path.
 - **Save the output** of a console to a file: right-click its tab → *Save output…*.
+- **Ask several agents:** "Ask several agents…" in Ctrl+K opens a box for one prompt and a list of
+  the agents that are running (the ones of the space in front are ticked). *Send* types the prompt
+  into each, as its own message with Enter, and puts up to four of them side by side in a split so
+  you can compare the answers.
 - **Type into several consoles at once:** right-click a tab → *Type into all consoles of
   this space* (or pick consoles one by one). A banner says so while it is on.
 - **Claude Code colors.** A Claude pane's color and the session's `/color` follow each
@@ -135,6 +153,12 @@ The bar under the consoles tells you about the tab in front and about this PC:
 - **The inbox** (the tray icon in the top bar) lists every console: first the ones that
   **need you**, then those **working**, then **quiet** and **ended** ones. The orange number
   on it counts the ones waiting for you. Click a row to jump to that console.
+- **The repo of each pane.** On a space's Overview every pane card, and every card of its board,
+  shows the git repository the pane works in: its name, its branch and what is not committed yet
+  (`3 changed +40 −12`, in git's colors: yellow changed, green added, red removed). On a card,
+  hover the line to see the files (modified, new, deleted). AgentDeck finds the repos by itself:
+  the space's folder if it is a repo, every repo one level under a projects folder, and the repo of
+  each pane's folder. It looks again every few seconds.
 - **The board** (Ctrl+Shift+B, or "Board" in Ctrl+K; Settings → Consoles can make the inbox button open it instead of the list) shows
   every open console as a card in the column of what it needs from you: **Needs you**, **Working**
   and **Done** (quiet or ended; an ended one that failed says so in red). It lists agents only by
@@ -162,7 +186,12 @@ The bar under the consoles tells you about the tab in front and about this PC:
 A **task** gives an agent its own copy of the repo on its own branch, so two agents never
 edit the same files.
 
-1. Right-click a space whose folder is a git repo (or use its **⋯**) → **New task…**.
+1. Right-click a space (or use its **⋯**) → **New task…**. A task belongs to **one git
+   repository**. AgentDeck finds the repos of the space by itself (its folder if it is one, the
+   repos one level under a projects folder, the folder of each pane); with several, the dialog
+   has a **Repository** list. Two repos can each have a task of the same name: they show as
+   *repo · name*. If the space has no repository at all, AgentDeck asks whether to make one in
+   its folder (`git init` and a first empty commit; never in your home folder).
 2. Give it a name, the branch to start from, and Claude, Codex or a shell, with an optional
    first message. AgentDeck makes a folder beside the repo on the branch `task/<name>` and
    starts the agent there.
