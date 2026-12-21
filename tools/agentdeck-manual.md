@@ -138,17 +138,28 @@ bar) to read it, and **Ctrl+K** finds any section by name.
 The bar under the consoles tells you about the tab in front and about this PC:
 
 - **The tab:** its icon, name and what it is doing (working, done, quiet, needs you). For a
-  Claude or Codex console also its model, what the session cost (or its tokens), a
-  **Context** meter (how full the model's memory is) and the tokens used. Click the cost for
-  **Spending**: every agent console with its model, tokens and cost, and today's total.
+  Claude or Codex console also its model, what the session cost (or its tokens), the
+  **agent meter**. The cost chip shows what this session cost or
+  what all agents cost today; **click** it to roll to the other (it stays your choice).
+  **Hover** it for **Spending**: every agent console with its
+  model, tokens and cost, and today's total.
   Local models (Ollama) cost nothing.
-- **Codex** shows its **plan use** instead of dollars: how much of the 5-hour and weekly
-  limits is used (amber past 80 %).
+- **The agent meter** shows one thing at a time: the plan's **5-hour window** (the default),
+  its **week**, or the **context** (how full the model's memory is). **Click** it and it rolls
+  up to the next one, which stays your choice (saved in settings). **Hover** it for a card
+  with all three as bars, the tokens and price (this session and today), and when each limit starts over ("resets in 2h 10m").
+  Without plan numbers it shows the context. Codex writes these numbers to its session files. Claude
+  gives them only to a *status line* program, so AgentDeck starts its Claude panes with one
+  (`--settings`, a small file in `state\`): after each reply Claude hands the numbers to
+  `agentdeck statusline`, which saves them for the bar. Your Claude settings are not changed,
+  and if you have a status line of your own AgentDeck leaves it alone (no plan bars then).
+  Claude reports them on Pro and Max plans, after the first reply of a session.
 - **Other consoles:** the CPU and memory their programs use. Hover for the last two minutes.
 - **On the right:** the space's branch and uncommitted changes,
-  what the agents used today, and this PC's CPU and memory (hover for the last two minutes).
-- When the window is narrow the less important parts are left out (the token count first).
-- **Settings → Consoles** turns the bar off, or each part of it: context, tokens, dollars,
+  what the agents used today (in the cost chip when an agent tab is in front), and this PC's CPU and memory (hover for the last two minutes).
+- When the window is narrow the less important parts are left out.
+- **Settings → Consoles** sets how long the mouse rests before a hover card opens (0.3 s by
+  default), and turns the bar off, or each part of it: context, tokens, dollars,
   plan use, git, today, CPU / memory. With **dollars** off the bar counts tokens
   instead (handy on a subscription, where there is nothing to pay per token).
 
