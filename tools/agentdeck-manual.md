@@ -63,7 +63,10 @@ bar) to read it, and **Ctrl+K** finds any section by name.
   the Wi-Fi changes, the program keeps running on the server and AgentDeck reconnects by itself and
   attaches to the same session (it keeps trying for as long as it takes; `⋯` on the card or Stop
   ends it). Ending the program on the server ends the pane. Scrollback is tmux's (Ctrl+B then `[`).
-  From the command line: `agentdeck set web/box remote.persist=true`.
+  From the command line: `agentdeck set web/box remote.persist=true`. While it is reconnecting
+  (port forwards too) its card and the bottom bar say **reconnecting** in yellow, its tab's dot
+  turns yellow and its space in the sidebar gets a yellow ring, until the connection has held for
+  a few seconds.
 - **Port forwards.** *Edit space → Port forwards* keeps a port of this PC pointed at a port on
   another machine over ssh: the dev server of a VPS as `localhost:5173` here. Each row is the ssh
   host (`user@host` or a name from your ssh config), the local port and what it reaches
@@ -104,7 +107,8 @@ bar) to read it, and **Ctrl+K** finds any section by name.
   tabs*, *Open in its own window*, *Move to space*, and typing into several consoles at once.
   **Its own window** puts that console in a window of its own (a normal window: put it on another
   monitor, resize it); the tab says so and has *Bring it back to this tab*, and closing the window
-  does the same. **Move to space** moves the pane to another space (a running one is stopped and
+  does the same. **Dragging a tab out of the window** and letting go does it too: the window
+  opens where you let go. **Move to space** moves the pane to another space (a running one is stopped and
   started again there; what it waited for stays behind; `agentdeck pane move <space>/<pane> <to>`).
 
 ## Consoles
@@ -154,7 +158,9 @@ The bar under the consoles tells you about the tab in front and about this PC:
   `agentdeck statusline`, which saves them for the bar, along with which conversation the
   console has (so a restart resumes the right one). Your Claude settings are not changed,
   and if you have a status line of your own AgentDeck leaves it alone (no plan bars then).
-  Claude reports them on Pro and Max plans, after the first reply of a session.
+  Claude reports them on Pro and Max plans, after the first reply of a session. A tab
+  started before AgentDeck asked for them (v0.1.45) keeps running without them: **Restart**
+  it (it goes on with the same conversation).
 - **Other consoles:** the CPU and memory their programs use. Hover for the last two minutes.
 - **On the right:** the space's branch and uncommitted changes,
   what the agents used today (in the cost chip when an agent tab is in front), and this PC's CPU and memory (hover for the last two minutes).
@@ -264,9 +270,14 @@ serves a small web page, and the phone opens it in its browser.
   hash of it is stored on the PC. Without a QR code: `agentdeck phone pair` prints it.
 - **On the phone:** the consoles that are waiting for you come first (amber), then the ones
   working (green) and the ones that ended. Tap one to read its screen and type straight into it.
+  The screen is **live**: the PC sends it each time it changes (within a quarter of a second);
+  an old phone browser that can't take that asks every second or so instead.
   Above the phone's keyboard: Esc, Tab, ~ | / -, the arrows, a sticky Ctrl (tap it, then a letter)
   and the digits. The keyboard key at the right opens a panel in its place, with F1–F10,
-  brackets and symbols, Home, End, PgUp, PgDn, Ins and Del.
+  brackets and symbols, Home, End, PgUp, PgDn, Ins and Del, and **picture or screenshot…**:
+  pick one on the phone and it is pasted into the console, as Ctrl+V with a picture does on the
+  PC (for Claude Code). It is made at most 2000 pixels a side, put on this PC's clipboard (what
+  was copied there before is replaced) and the console gets Alt+V.
 - **Put it on the Home Screen.** The page offers it at the top of the list: *Show me how* names the
   buttons (on an iPhone: Share, then *Add to Home Screen*). It then opens full screen, like an app.
   A phone only shows its own install question for secure (HTTPS) pages, which this is not, so
