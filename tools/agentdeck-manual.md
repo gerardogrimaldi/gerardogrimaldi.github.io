@@ -267,13 +267,46 @@ serves a small web page, and the phone opens it in its browser.
   needs Tailscale on the PC and the phone), *Local Wi-Fi* (plain HTTP: anyone on that network
   could read what the phone sends, including its login) or *Both* (Wi-Fi at home with no VPN to
   turn on, Tailscale away from home). Settings asks you to confirm before it turns Wi-Fi on.
+- **HTTPS over Tailscale.** Tailscale can give this PC a real certificate for its Tailscale name
+  (like `my-pc.tail1234.ts.net`). Turn on **HTTPS Certificates** once on the DNS page of the
+  Tailscale admin console (Settings → Phone has a link when it's off); AgentDeck asks Tailscale
+  for the certificate by itself (within 10 minutes) and renews it. Settings → Phone then shows an
+  **HTTPS** row with the name, and new pairing QR codes open `https://<name>:<port>`. On HTTPS the
+  phone shows no *Not Secure* label, offers its own install, and the page keeps itself so it
+  opens even with no connection. The plain address keeps working on the same port, so icons added
+  before still open; pair once more from the HTTPS code to move a phone over. An HTTPS page only
+  uses Tailscale: a phone browser won't let a secure page talk to the plain Wi-Fi address.
+- **From anywhere, with no VPN on the phone (Tailscale Funnel).** Off unless you turn it on, under
+  the HTTPS row: *Also from anywhere, with no VPN on the phone*. It asks first, then publishes the
+  page on the internet at `https://<this PC's Tailscale name>` through Tailscale Funnel, so a paired
+  phone reaches it on mobile data without the Tailscale app. The first time, Tailscale may ask you
+  to allow Funnel for this PC: Settings shows the link. Because anyone can reach that address and
+  the page can type into your consoles, it is kept tight:
+  - **No pairing there.** Only phones paired at home or over Tailscale can use it (a paired page
+    carries its login over by itself, with a one-time code).
+  - **Five wrong tries an hour** from one caller and it closes for that caller (sixty from all callers
+    together closes it for everyone) for the rest of the hour.
+  - **A phone unused for two weeks** is refused there until it is used once at home or over Tailscale.
+  - **A Windows notification each time a phone uses it** (at most every 10 minutes per phone, even
+    with notifications paused), and a line in the log. Click it to open Settings, where you can turn
+    it off and revoke the phone.
+  - **It turns itself off** after 1, 4 (the default), 12 or 24 hours, or never if you pick that, and
+    whenever AgentDeck's background process ends (closed, crashed or the PC restarted): Tailscale only
+    publishes it while AgentDeck runs.
+  - **Logins carried over** to it (a Home Screen copy, the page moving address) count as the phone
+    they came from: same age, named after it, and revoked with it.
+  - **Watch only** lets phones read the consoles there without typing, pictures, restarts or new logins.
+  A phone tries Wi-Fi first, then Tailscale, then the internet address.
 - **Pair a phone once:** Settings → Phone → **Pair a phone**, scan the QR code with the phone's
   camera, or type the **6-digit code** shown under it (the Home Screen copy of the page can't scan: a
   scan opens Safari). The code works once, for five minutes, and five wrong tries throw it away. The phone keeps a long random token; only a
   hash of it is stored on the PC. Without a QR code: `agentdeck phone pair` prints it.
+- **When a phone connects** the PC shows a notification (*Pixel connected (Tailscale)*), the first
+  time and again whenever it comes back after half an hour or more away.
 - **On the phone:** the consoles that are waiting for you come first (amber), then the ones
   working (green) and the ones that ended. Tap one to read its screen and type straight into it.
-  The screen is **live**: the PC sends it each time it changes (within a quarter of a second);
+  The screen is **live**: the PC sends it each time it changes (within a tenth of a second), with
+  the cursor shown as a blinking block;
   an old phone browser that can't take that asks every second or so instead.
   Above the phone's keyboard: Esc, Tab, ~ | / -, the arrows, a sticky Ctrl (tap it, then a letter)
   and the digits. The keyboard key at the right opens a panel in its place, with F1–F10,
@@ -283,8 +316,8 @@ serves a small web page, and the phone opens it in its browser.
   was copied there before is replaced) and the console gets Alt+V.
 - **Put it on the Home Screen.** The page offers it at the top of the list: *Show me how* names the
   buttons (on an iPhone: Share, then *Add to Home Screen*). It then opens full screen, like an app.
-  A phone only shows its own install question for secure (HTTPS) pages, which this is not, so
-  the page asks in its own words. *Not now* hides it for good.
+  A phone only shows its own install question for secure (HTTPS) pages, so on a plain address
+  the page asks in its own words (with HTTPS over Tailscale the phone asks itself). *Not now* hides it for good.
   On an iPhone a Home Screen copy has its own storage, so it needs its own login. Add it from a
   Safari that is already paired, whichever way you add it (Share → *Add to Home Screen*, with or
   without *Show me how*): while the page is open the PC gives it a **one-time code** (good for half an
@@ -307,7 +340,8 @@ serves a small web page, and the phone opens it in its browser.
   Pulling the open page down to reload checks that its address still answers; if not, and another
   one does, it goes there with the login instead of ending on Safari's error page, and if nothing
   answers it shows the *Can't reach your PC* screen. Safari labels every `http://` page *Not
-  Secure*: over Tailscale the traffic is encrypted by Tailscale itself anyway, over Wi-Fi it is not.
+  Secure*: over Tailscale the traffic is encrypted by Tailscale itself anyway, over Wi-Fi it is not
+  (HTTPS over Tailscale, above, removes the label).
 - **Which address the phone uses.** The PC tells a paired phone all its addresses (Tailscale and
   Wi-Fi) and its own id. On opening, the phone asks each one "are you there?" and uses the Wi-Fi one when it
   answers (at home, no VPN needed) and Tailscale otherwise; if the connection drops later (you left home) it switches
