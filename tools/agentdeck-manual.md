@@ -191,6 +191,41 @@ The bar under the consoles tells you about the tab in front and about this PC:
   above the panes; remembered, also "Show panes as a board or as cards" in Ctrl+K) swaps the pane
   cards for the board, with a fourth column, **Not running**, for the panes that are stopped (click
   one to start it). Cards stays the default.
+- **The Git view of a space.** On its Overview, **View: Git** shows the space's repository. A
+  space that works in several (its folder holds many projects, or its panes are in different
+  repos) shows a chip per repo with its branch and how many files changed: the one open first,
+  then the ones with changes; past six, *+N more* lists the rest. A start most names share is
+  left out of the chips (the tooltip has the full name).
+  For the repo open:
+  - **Who it acts as:** the name and email on its commits, what it pushes with (its GitHub login,
+    SSH key, or this PC's own), and each agent pane's account; a warning when the repository
+    belongs to another account. **Manage logins…** opens the *Git logins* window (below).
+  - **Changes:** the files staged and not, with + (stage), − (unstage), ↶ (throw the changes away;
+    it asks first) and *Stage all*. The first changed file opens by itself; click another for its
+    diff: line numbers, the words that changed inside a line brighter, the text selectable,
+    *Unified* or *Side by side* (old on the left, new on the right), *Copy* for the whole diff,
+    *Open in editor* (at its first change), and *Who changed each line* (blame). Write a message and *Commit*:
+    it is made as the space's identity. The branch menu switches branches, makes a new one, or
+    merges another branch in; *Fetch*, *Pull* (only when nothing needs merging) and *Push* use the
+    space's login.
+  - **Conflicts:** a merge that stops shows a banner with *Abort merge*. A file in conflict (!)
+    opens as a three-way merge, like VS Code's: each place your branch or the other one changed,
+    the two side by side with *Take …* boxes and the result under them. What only one side changed
+    is already taken; where both changed, tick one, both (*Put … first* sets the order, and changes
+    that don't overlap can be merged into the same lines) or *Keep neither*. Then *Save and mark
+    resolved*, and commit. *Open in editor* opens the file as it is, at its first conflict.
+    *Simple* picks per conflict from the markers in the file instead.
+  - **History:** the commits of every branch with a graph; click one for its files and their diffs.
+    *Lanes: Compact* gives lanes as they free up (narrow); *Per branch* keeps one lane per branch for
+    its whole life, main far left and develop next (steadier with git-flow); *VS Code* draws it as
+    VS Code does: lanes move left as others end and keep their colour, the checked out branch in
+    its own.
+  - **Stash:** put your changes aside (new files too) and *Pop*, *Apply* or *Drop* them later.
+- **Git logins.** One window for every login spaces commit and push as: this PC's own, the saved
+  ones, and the ones a space has. Each shows who it commits as, what it pushes with, and which
+  spaces use it; **Use in → space** gives it to a space with one click. *Add a login*: a name, the
+  name and email for commits, and either *Sign in to GitHub…* (a terminal opens with
+  `gh auth login` for that login's own folder: you sign in there) or an SSH key file.
 - **Recent**, at the bottom of the inbox, lists the last things consoles wanted (needs you,
   finished, crashed) with how long ago; click one to go there.
 - **When does a console need you?** When an agent finished and waits for your next
@@ -411,7 +446,10 @@ file it is `[settings.shortcuts]` (only the ones you change), or from the comman
 - **Settings** (the gear at the bottom of the sidebar): launch with Windows, start
   minimized, close to the tray, what happens when AgentDeck opens (nothing, autostart,
   restore what was running) and closes, the show/hide key, background consoles, Ctrl+wheel
-  text size, updates, and the default shell.
+  text size, updates, the default shell, and the **editor** files open in (VS Code, Cursor,
+  Windsurf, Zed, or your own command such as `rscode {file}`, with {file}, {line} and {folder}):
+  the Git view's *Open in editor*, a task's *Open in editor*, and Ctrl+click on a file in a
+  console use it.
 - **Themes.** Built in: midnight (default), daylight, ember, forest, neon and
   high-contrast. The theme editor changes any color, font, corner and spacing live; themes
   are files in `Documents\AgentDeck\themes` and reload when changed. **Density** (compact,
@@ -470,9 +508,20 @@ agentdeck console list
 ```
 
 `wait` returns when the console has printed nothing for the quiet time (done, or waiting
-for input) or ended. Every console knows its own name in `AGENTDECK_CONSOLE`.
+for input) or ended. Every console knows its own name in `AGENTDECK_CONSOLE`. A console that
+ended still reads: `read` gives what it showed last, with when it ended and its exit code.
 
-**MCP server.** Register it once (`claude mcp add agentdeck -- agentdeck mcp`) and agents
-can read and change spaces, panes and themes, start and stop panes, create tasks, read
+**Agents know their space.** Every Claude Code, Codex and Ollama-Claude pane AgentDeck starts
+gets AgentDeck's MCP server for that session (unless you registered it yourself; your own
+settings aren't changed) and, for Claude, a note naming its space and the other consoles in it,
+and its git repositories, asking it to read and restart those consoles instead of starting their
+programs in its own shell (where you wouldn't see them). Settings: *Agents get AgentDeck's tools…* turns it off
+(`agents_know_space = false`).
+
+**MCP server.** AgentDeck gives it to its agent panes (above); to have it elsewhere, register it
+(`claude mcp add agentdeck -- agentdeck mcp`). Agents can read and change spaces, panes and themes, start and stop panes, create tasks, read
 output, and drive other consoles (`start_in_background`, `send_to_pane`, `wait_for_pane`),
-plus `get_manual` to read this manual.
+see a space's repos (`list_repos`, `git_status`, `git_diff`), open a file in your editor
+(`open_in_editor`), run any other AgentDeck command (`agentdeck`: templates, sync, port
+forwards, accounts, tasks, doctor…; what removes or replaces something needs `confirm`, and
+pairing a phone is left to you), plus `get_manual` to read this manual.
