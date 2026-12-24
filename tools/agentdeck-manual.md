@@ -112,6 +112,24 @@ bar) to read it, and **Ctrl+K** finds any section by name.
   opens where you let go. **Move to space** moves the pane to another space (a running one is stopped and
   started again there; what it waited for stays behind; `agentdeck pane move <space>/<pane> <to>`).
 
+## Browser tabs
+
+A space can show web pages beside its consoles: **+ → Browser tab** adds a browser pane to the
+space (it is saved in the config like any pane: it shows on the Overview, starts with the space if
+set to, and the address you type is kept as its page; close its tab and *Open a pane* brings it
+back). Edit it like a pane (kind *browser*, its *Page*). Type an address (or words
+to search) in its bar; **←**, **→** and **⟳** go back, forward and reload; **DevTools** opens the
+page's DevTools; **Open in browser** opens it in your own browser. The button at the start of the address (a padlock on a secure page, a warning sign on one that isn't) shows the site: whether the connection is secure, its address to copy, and *Clear this site's cookies and data*. A link that opens a new window opens a new
+tab. Browser tabs come back after a restart.
+
+The page is Microsoft Edge's engine (WebView2, part of Windows) with its own profile: sign in to
+a site once and every browser tab is signed in; your own Edge and its logins are never used.
+While a menu or a dialog of AgentDeck is over the page, the page steps aside.
+
+**Agents use it too** (see *Agents driving agents*): they open tabs in your spaces to show you
+a page or test the app they are building, and drive them like a person (read, click, type,
+pictures, the console and the network), also while you look at another tab.
+
 ## Consoles
 
 - **Copy and paste.** Select with the mouse; **Ctrl+C** copies the selection (with nothing
@@ -342,6 +360,9 @@ serves a small web page, and the phone opens it in its browser.
   camera, or type the **6-digit code** shown under it (the Home Screen copy of the page can't scan: a
   scan opens Safari). The code works once, for five minutes, and five wrong tries throw it away. The phone keeps a long random token; only a
   hash of it is stored on the PC. Without a QR code: `agentdeck phone pair` prints it.
+- **The page stopped?** Settings → Phone checks that the page really answers at its addresses: if
+  it doesn't, it says *Not answering* with **Restart the page** (turning the switch off and on does
+  the same). `agentdeck phone status` and `agentdeck phone restart` from a terminal.
 - **Notifications on the phone.** In the page's **⋯** menu, *Turn notifications on*. The phone
   then gets a notification whenever the PC would show one while you are away from it (a console
   needs you, an agent finished a long reply, something crashed); tap it to open that console
@@ -466,7 +487,7 @@ file it is `[settings.shortcuts]` (only the ones you change), or from the comman
   Disable **Animate lights** for steady lighting. Turn off **Show decorations**
   to keep the glass alone. Blinking lights redraw the window 10 times a second, and hold still
   while AgentDeck isn't the window in front.
-- **Liquid glass.** Turn it on in the theme editor (gear menu → **Theme**), or `agentdeck theme set
+- **Glass panels.** Turn it on in the theme editor (gear menu → **Theme**), or `agentdeck theme set
   window.glass=true` on your own theme. Off, it costs nothing; on, about the same as off.
   Glass opacity controls how much background shows through.
   Diffusion spreads the glow. Pane cards, tabs and action buttons share the **Hover tint** setting.
@@ -506,6 +527,7 @@ agentdeck import launcher.bat --write
 agentdeck discover             agentdeck doctor              agentdeck update
 agentdeck manual [topic]       this manual in the terminal
 agentdeck phone pair | list | revoke <id>   the phone page: pair a phone with a QR code
+agentdeck phone status | restart            whether the page answers; start it again
 ```
 
 Full reference: [AI-INTERFACE.md](AI-INTERFACE.md), [CONFIG.md](CONFIG.md),
@@ -546,3 +568,10 @@ away, pushing, aborting a merge and dropping a stash need `confirm`), open a fil
 (`open_in_editor`), run any other AgentDeck command (`agentdeck`: templates, sync, port
 forwards, accounts, tasks, doctor…; what removes or replaces something needs `confirm`, and
 pairing a phone is left to you), plus `get_manual` to read this manual.
+
+**A browser for agents.** Agents can open a browser tab in a space (you see it) or a headless
+browser, and read, click, type, take pictures, read the console and the network, and send any
+DevTools command (`browser_open`, `browser_read`, `browser_click`, `browser_type`,
+`browser_screenshot`, `browser_console`, `browser_network`, `browser_cdp`…; from a terminal,
+`agentdeck browser …`). `browser_devtools` gives the DevTools address for Playwright or Chrome
+DevTools MCP. Its DevTools only listen on this PC.
