@@ -460,6 +460,18 @@ file it is `[settings.shortcuts]` (only the ones you change), or from the comman
   high-contrast. The theme editor changes any color, font, corner and spacing live; themes
   are files in `Documents\AgentDeck\themes` and reload when changed. **Density** (compact,
   comfortable, spacious) sizes the whole window.
+- **Christmas season decorations.** Open the gear menu and choose **Theme**.
+  Pick a style to see it immediately behind Spaces and the consoles. Choose
+  **Save & use** to keep it, or **Cancel** to restore the previous look.
+  Disable **Animate lights** for steady lighting. Turn off **Show decorations**
+  to keep the glass alone. Blinking lights redraw the window 10 times a second, and hold still
+  while AgentDeck isn't the window in front.
+- **Liquid glass.** Turn it on in the theme editor (gear menu → **Theme**), or `agentdeck theme set
+  window.glass=true` on your own theme. Off, it costs nothing; on, about the same as off.
+  Glass opacity controls how much background shows through.
+  Diffusion spreads the glow. Pane cards, tabs and action buttons share the **Hover tint** setting.
+  In split view, each active tab joins the panel. Hovering over an inactive tab
+  shows a rounded highlight above the panel. Window opacity is independent.
 - **AgentDeck opens as you left it.** The window comes back to the same spot, size and maximized or
   not, on the same screen (in the default place if that screen is not connected any more). It also
   comes back to the space you had in front, each space's tab and the split view, as soon as the
