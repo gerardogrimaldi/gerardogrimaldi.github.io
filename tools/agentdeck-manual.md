@@ -330,11 +330,15 @@ serves a small web page, and the phone opens it in its browser.
   (like `my-pc.tail1234.ts.net`). Turn on **HTTPS Certificates** once on the DNS page of the
   Tailscale admin console (Settings → Phone has a link when it's off); AgentDeck asks Tailscale
   for the certificate by itself (within 10 minutes) and renews it. Settings → Phone then shows an
-  **HTTPS** row with the name, and new pairing QR codes open `https://<name>:<port>`. On HTTPS the
-  phone shows no *Not Secure* label, offers its own install, and the page keeps itself so it
-  opens even with no connection. The plain address keeps working on the same port, so icons added
-  before still open; pair once more from the HTTPS code to move a phone over. An HTTPS page only
-  uses Tailscale: a phone browser won't let a secure page talk to the plain Wi-Fi address.
+  **HTTPS** row with the name, and the page answers `https://<name>:<port>` too. On HTTPS the
+  phone shows no *Not Secure* label, offers its own install, keeps the page so it opens with no
+  connection, and can get notifications. But an HTTPS page only uses Tailscale: a phone browser
+  won't let a secure page talk to the plain Wi-Fi address.
+- **One pairing code, both networks.** Settings → Phone shows one QR code. With Wi-Fi on, it opens
+  the Wi-Fi address: a page (or Home Screen icon) from there uses whichever answers, Wi-Fi at home
+  and Tailscale when you're away, by itself (no notifications there: an iPhone only gives them to
+  HTTPS pages). To get notifications instead, open `https://<name>:<port>` in Safari and add that to
+  the Home Screen; it then needs Tailscale on (at home it still goes straight over the Wi-Fi).
 - **From anywhere, with no VPN on the phone (Tailscale Funnel).** Off unless you turn it on, under
   the HTTPS row: *Also from anywhere, with no VPN on the phone*. It asks first, then publishes the
   page on the internet at `https://<this PC's Tailscale name>` through Tailscale Funnel, so a paired
@@ -356,6 +360,12 @@ serves a small web page, and the phone opens it in its browser.
     they came from: same age, named after it, and revoked with it.
   - **Watch only** lets phones read the consoles there without typing, pictures, restarts or new logins.
   A phone tries Wi-Fi first, then Tailscale, then the internet address.
+- **Windows Firewall.** The first time AgentDeck takes connections, Windows asks once, with a box
+  for private and one for public networks, and blocks the one left unticked. Tailscale counts as a
+  private network, so a phone can be shut out of it without anything else saying so. Settings →
+  Phone checks: if the firewall blocks AgentDeck on one of the networks the page listens on, it
+  says so (*Windows Firewall blocks AgentDeck on Tailscale…*) and **Allow it** fixes the rule
+  (Windows asks for an administrator first).
 - **Pair a phone once:** Settings → Phone → **Pair a phone**, scan the QR code with the phone's
   camera, or type the **6-digit code** shown under it (the Home Screen copy of the page can't scan: a
   scan opens Safari). The code works once, for five minutes, and five wrong tries throw it away. The phone keeps a long random token; only a
@@ -378,11 +388,15 @@ serves a small web page, and the phone opens it in its browser.
   right-click its tab → *Mute on the phone*.
 - **When a phone connects** the PC shows a notification (*Pixel connected (Tailscale)*), the first
   time and again whenever it comes back after half an hour or more away.
-- **On the phone:** the consoles that are waiting for you come first (amber), then the ones
-  working (green) and the ones that ended. Tap one to read its screen and type straight into it.
+- **On the phone:** the consoles grouped by space (in the space's color), each with what it
+  printed last and how it is: *Needs you* (an agent waiting for you, amber, first), *Working*
+  (green), *Idle* (a console at its prompt) or *Ended*. Tap one to read its screen, in the same
+  colors as on the PC, and type straight into it.
   The screen is **live**: the PC sends it each time it changes (within a tenth of a second), with
   the cursor shown as a blinking block;
   an old phone browser that can't take that asks every second or so instead.
+  The small handle above the keys hides the letters (and shows them again): more of the console,
+  with the digits, arrows and ⏎ still there for answering a menu.
   Above the phone's keyboard: Esc, Tab, ~ | / -, the arrows, a sticky Ctrl (tap it, then a letter)
   and the digits. The keyboard key at the right opens a panel in its place, with F1–F10,
   brackets and symbols, Home, End, PgUp, PgDn, Ins and Del, and **picture or screenshot…**:
