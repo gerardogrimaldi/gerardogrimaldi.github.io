@@ -513,6 +513,10 @@ file it is `[settings.shortcuts]` (only the ones you change), or from the comman
   high-contrast. The theme editor changes any color, font, corner and spacing live; themes
   are files in `Documents\AgentDeck\themes` and reload when changed. **Density** (compact,
   comfortable, spacious) sizes the whole window.
+- **Light and dark.** In the theme editor, turn on **Follow Windows light or dark mode**
+  and pick a theme for each mode. The window switches by itself when Windows changes mode
+  (Settings → Personalization → Colors). From a terminal: `agentdeck set settings
+  theme_auto=true theme_dark=midnight theme_light=daylight`.
 - **Christmas season decorations.** Open the gear menu and choose **Theme**.
   Pick a style to see it immediately behind Spaces and the consoles. Choose
   **Save & use** to keep it, or **Cancel** to restore the previous look.
@@ -609,3 +613,23 @@ DevTools command (`browser_open`, `browser_read`, `browser_click`, `browser_type
 DevTools MCP. Its DevTools only listen on this PC. `show_image` puts a file in front of you: a
 screenshot, a chart, an SVG, a PDF or an HTML page an agent made opens as a browser tab of its
 space.
+
+### Workspace gallery
+
+Open Theme and choose a look under Workspace gallery. Change tabs, background art, spacing and colors independently. Save a named copy to keep it. Close without saving to revert. See [Theming](THEMING.md#workspace-gallery).
+
+In Workspace gallery, place Spaces and the editor independently on either side. Set the status bar to Top, Bottom or Hidden. The Bottom bar option in Settings controls whether it can appear. Mission Control demonstrates a right sidebar and top bar. Lunar hides the status bar.
+
+Use Theme > Desktop and images to set local backgrounds and icons, or try [Alpine Silver](THEMING.md#desktop-and-images). The desktop menu and open panes list can be switched off independently of the artwork.
+
+## Layouts
+
+Open the gear menu and choose Layouts to install or switch [layout packages](LAYOUT-PACKAGES.md). Choose default to return to the standard desktop.
+
+In a package layout, open Machines to manage configured SSH, Docker and WSL sessions. A package composer requires review before sending terminal input. See the [layout runtime notes](LAYOUT-PACKAGES.md#compatibility-boundary) for details.
+
+## Machine monitoring in layout packages
+
+Open Machines and enable telemetry for a configured target. This makes periodic connections even when its panes are stopped. Disable it there to stop probing. Panes with matching connection settings share readings. Local metrics cover the computer and system drive.
+
+The normal interval is five seconds. Samples expire after ten seconds. Linux SSH and WSL targets need sh, awk, df and procfs. SSH requires an already trusted host and noninteractive authentication. WSL can start the selected distribution and reports its Linux environment. Docker needs a running Linux container with cgroup v2, sh, awk, cut, sleep and df. Docker CPU is relative to the configured quota. Memory includes cgroup cache. Unlimited CPU or memory limits yield unavailable metrics. Remote disk figures refer to the filesystem at /, which may be shared.
