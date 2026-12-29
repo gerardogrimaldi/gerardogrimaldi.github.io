@@ -340,11 +340,11 @@ body = """
   <main class="article">
     <p class="crumbs"><a href="/">Home</a> › <a href="/#projects">Projects</a> › AgentDeck</p>
     <h1>AgentDeck</h1>
-    <p class="lead">One window for the terminals, AI coding agents and dev servers of every project. A free, open-source Windows app written in Rust.</p>
+    <p class="lead">One window for the terminals, AI coding agents and dev servers of every project. A free, open-source app for Windows, with an experimental Linux version, written in Rust.</p>
     <p><img src="/assets/agentdeck.jpg" width="1200" height="582" alt="AgentDeck window with project spaces and pane cards" style="width:100%;height:auto;border-radius:12px;border:2px solid #4a4f7c" loading="lazy" /></p>
     <h2>Why I made it</h2>
     <p>My desktop had turned into a wall of little launcher scripts: one to open a project folder and resume a Claude Code session, another to start a dev server, another for a local model. Each one opened its own console, and I never knew which ones were still running. AgentDeck puts all of that in one place.</p>
-    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="/agentdeck/manual/">Read the manual</a></p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest/download/AgentDeck-linux-x64.tar.gz">Linux (experimental)</a> <a class="btn btn-ghost" href="/agentdeck/manual/">Read the manual</a></p>
     <h2>What it does</h2>
     <ul>
       <li><strong>Spaces</strong>: one per project, holding its shells, agents and servers, each with its own folder, color and environment.</li>
@@ -357,14 +357,15 @@ body = """
       <li><strong>Discovery</strong>: finds the Claude Code and Codex sessions and Ollama models already on your PC and adds them in one click.</li>
       <li><strong>AI-configurable</strong>: a command line with JSON output and an MCP server, so an agent can set up a space for you.</li>
       <li><strong>Themes</strong>: every color, font and spacing is configurable, with built-in themes including an 80s neon one.</li>
-      <li><strong>Updates</strong>: a small installer, and the app updates itself from GitHub releases, checking every download.</li>
+      <li><strong>Updates</strong>: a small installer, and on Windows the app updates itself from GitHub releases, checking every download.</li>
     </ul>
     <h2>Get it</h2>
     <p>Download the installer from the <a href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">latest release</a>. It installs per user, without administrator rights. The source code, documentation and release notes are on <a href="https://github.com/gerardogrimaldi/AgentDeck" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p><strong>Linux (experimental)</strong>, x86-64, Ubuntu 22.04 or newer: download <a href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest/download/AgentDeck-linux-x64.tar.gz">AgentDeck-linux-x64.tar.gz</a>, unpack it and run <code>./install.sh</code>. <a href="/agentdeck/manual/#agentdeck-on-linux">What it needs and what differs from Windows</a>.</p>
     <h2>How to use it</h2>
     <p>Everything is in the <a href="/agentdeck/manual/">AgentDeck manual</a>: spaces and panes, tabs, the consoles, the inbox, tasks, keyboard shortcuts, settings, and the command line. Inside the app, press F1.</p>
   </main>"""
-urls.append(page("/agentdeck/", "AgentDeck: one window for terminals, AI agents and dev servers — Gerardo Grimaldi", "AgentDeck is a free, open-source Windows app that groups terminals, AI coding agents and dev servers into project spaces, configurable visually, from the CLI or by an AI agent.", "agentdeck.jpg", body))
+urls.append(page("/agentdeck/", "AgentDeck: one window for terminals, AI agents and dev servers — Gerardo Grimaldi", "AgentDeck is a free, open-source app for Windows (and, experimentally, Linux) that groups terminals, AI coding agents and dev servers into project spaces, configurable visually, from the CLI or by an AI agent.", "agentdeck.jpg", body))
 
 # ---- AgentDeck manual (tools/agentdeck-manual.md = docs/MANUAL.md of the AgentDeck repo) ----
 import re
@@ -451,7 +452,7 @@ body = f"""
     <p class="crumbs"><a href="/">Home</a> › <a href="/agentdeck/">AgentDeck</a> › Manual</p>
     <h1>AgentDeck manual</h1>
     {md_html(intro)}
-    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="/agentdeck/">About AgentDeck</a></p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest/download/AgentDeck-linux-x64.tar.gz">Linux (experimental)</a> <a class="btn btn-ghost" href="/agentdeck/">About AgentDeck</a></p>
     <h2>Contents</h2>
     <ul class="toc">{toc}</ul>{secs}
   </main>"""

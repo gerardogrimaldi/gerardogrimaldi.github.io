@@ -72,10 +72,10 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="/agentdeck/">AgentDeck</a> › Manual</p>
     <h1>AgentDeck manual</h1>
     <p>AgentDeck keeps your terminals, coding agents and dev servers together, one <strong>space</strong> per project. This manual covers everything you can do in the window; the command line and the MCP server for agents are at the end. Inside AgentDeck press <strong>F1</strong> (or the <strong>?</strong> in the top bar) to read it, and <strong>Ctrl+K</strong> finds any section by name.</p>
-    <p>It describes AgentDeck on Windows. The Linux download is experimental: how to install it and what differs is in its <code>INSTALL.md</code> (AgentDeck's folder there is <code>~/.config/agentdeck</code>).</p>
-    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="/agentdeck/">About AgentDeck</a></p>
+    <p>It describes AgentDeck on Windows. There is also an experimental Linux version: see <em>AgentDeck on Linux</em> for how to get it and what differs there.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download for Windows</a> <a class="btn btn-ghost" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest/download/AgentDeck-linux-x64.tar.gz">Linux (experimental)</a> <a class="btn btn-ghost" href="/agentdeck/">About AgentDeck</a></p>
     <h2>Contents</h2>
-    <ul class="toc"><li><a href="#getting-started">Getting started</a></li><li><a href="#spaces-and-panes">Spaces and panes</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#browser-tabs">Browser tabs</a></li><li><a href="#consoles">Consoles</a></li><li><a href="#the-bottom-bar">The bottom bar</a></li><li><a href="#inbox-and-notifications">Inbox and notifications</a></li><li><a href="#tasks-worktrees">Tasks (worktrees)</a></li><li><a href="#keeping-consoles-running">Keeping consoles running</a></li><li><a href="#phone">Phone</a></li><li><a href="#moving-around">Moving around</a></li><li><a href="#settings-and-looks">Settings and looks</a></li><li><a href="#command-line">Command line</a></li><li><a href="#agents-driving-agents">Agents driving agents</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#machine-monitoring-in-layout-packages">Machine monitoring in layout packages</a></li></ul>
+    <ul class="toc"><li><a href="#getting-started">Getting started</a></li><li><a href="#agentdeck-on-linux">AgentDeck on Linux</a></li><li><a href="#spaces-and-panes">Spaces and panes</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#browser-tabs">Browser tabs</a></li><li><a href="#consoles">Consoles</a></li><li><a href="#the-bottom-bar">The bottom bar</a></li><li><a href="#inbox-and-notifications">Inbox and notifications</a></li><li><a href="#tasks-worktrees">Tasks (worktrees)</a></li><li><a href="#keeping-consoles-running">Keeping consoles running</a></li><li><a href="#phone">Phone</a></li><li><a href="#moving-around">Moving around</a></li><li><a href="#settings-and-looks">Settings and looks</a></li><li><a href="#command-line">Command line</a></li><li><a href="#agents-driving-agents">Agents driving agents</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#machine-monitoring-in-layout-packages">Machine monitoring in layout packages</a></li></ul>
     <h2 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
     <ol>
     <li><strong>Make a space.</strong> Click <strong>+</strong> next to <em>Spaces</em> in the sidebar. Give it a name, the project's folder and a color.</li>
@@ -83,6 +83,24 @@
     <li><strong>Start it.</strong> <strong>Start</strong> at the top of the space starts every pane in order; <strong>▶</strong> on a pane's card starts just that one. Each running pane gets a tab with its console.</li>
     <li><strong>Come back to it.</strong> Spaces and panes are saved in <code>Documents\AgentDeck\agentdeck.toml</code>, so they survive reinstalling. Already have <code>.bat</code> launchers? Drop them on the window to import them.</li>
     </ol>
+    <h2 id="agentdeck-on-linux">AgentDeck on Linux<a class="anchor" href="#agentdeck-on-linux" aria-label="Link to this section">#</a></h2>
+    <p>The Linux version is <strong>experimental</strong>, for 64-bit (x86-64) desktops: Ubuntu 22.04 or newer and others of its age. It has been tried in containers and on build machines, not yet on many real desktops.</p>
+    <ol>
+    <li>Download <code>AgentDeck-linux-x64.tar.gz</code> from the <a href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">latest release</a> and unpack it.</li>
+    <li>Install what it needs (Ubuntu, Debian and their relatives):</li>
+    </ol>
+    <p>sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libxkbcommon-x11-0 libgl1 libegl1 \ libx11-xcb1 libxcursor1 libxi6 libxrandr2 git</p>
+    <ol>
+    <li>In the unpacked folder run <code>./install.sh</code> (no sudo). The programs go to <code>~/.local/bin</code>, and AgentDeck appears in your applications menu.</li>
+    </ol>
+    <p><strong>To update</strong>, download the newer file and run its <code>install.sh</code>: AgentDeck doesn't update itself on Linux yet. <strong>To remove it</strong>, run <code>./install.sh --uninstall</code>; your spaces and settings stay.</p>
+    <p>What differs from Windows:</p>
+    <ul>
+    <li>AgentDeck's folder is <code>~/.config/agentdeck</code> (not <code>Documents\AgentDeck</code>).</li>
+    <li>A browser tab can't be pulled out into its own window, and agents can't drive the tabs in the window (they use a headless Chrome or Chromium, if one is installed).</li>
+    <li>On Wayland desktops there's no show/hide hotkey, and AgentDeck runs through XWayland.</li>
+    <li>On GNOME, the tray icon needs the AppIndicator extension.</li>
+    </ul>
     <h2 id="spaces-and-panes">Spaces and panes<a class="anchor" href="#spaces-and-panes" aria-label="Link to this section">#</a></h2>
     <ul>
     <li><strong>The sidebar</strong> lists your spaces. Click one to open it; drag to reorder; right-click for <em>Edit space</em>, <em>Duplicate</em>, <em>New task…</em> and more. A number beside a space is how many of its panes are running; an orange dot means one of them needs you.</li>
