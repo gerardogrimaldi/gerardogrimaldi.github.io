@@ -1,373 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Gerardo Grimaldi — games &amp; web experiments</title>
-  <meta name="description" content="Gerardo Grimaldi builds small, satisfying games for the web and mobile: TruckSort, MemoTiles, SwarmDash, PopWord, VoidSnack, TerraTrail and Kaboom Pass." />
-  <meta name="theme-color" content="#161828" />
-  <link rel="canonical" href="https://gerardogrimaldi.com/" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gerardogrimaldi.com/" />
-  <meta property="og:title" content="Gerardo Grimaldi — games & web experiments" />
-  <meta property="og:description" content="Small, satisfying games for the web and mobile. Pick one and play." />
-  <meta property="og:image" content="https://gerardogrimaldi.com/assets/trucksort.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
-  <!-- Google AdSense -->
-  <meta name="google-adsense-account" content="ca-pub-9034277405854547" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034277405854547" crossorigin="anonymous"></script>
+<meta name="description" content="Software by Gerardo Grimaldi. Explore AgentDeck, Disk Deflator and Dólar Hoy, try an interactive workspace and read the manuals.">
+<link rel="canonical" href="https://gerardogrimaldi.com/">
+<meta property="og:image" content="https://gerardogrimaldi.com/assets/agentdeck.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/workspace.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerardo Grimaldi — AgentDeck and developer tools</title>
+<link rel="icon" href="/assets/icon-128.png">
+<link rel="stylesheet" href="/assets/flux.css">
+<script defer src="/assets/chip.js"></script>
+<script defer src="/assets/flux.js"></script>
+<script defer src="/assets/library.js"></script>
 </head>
-<body>
-  <header class="top">
-    <a class="brand" href="#" aria-label="Gerardo Grimaldi, home">
-      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="brand-name">Gerardo Grimaldi</span>
-    </a>
-    <nav class="nav">
-      <a href="#projects">Projects</a>
-      <a href="/about/">About</a>
-      <a href="https://github.com/gerardogrimaldi" rel="me noopener" target="_blank">GitHub</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Games · Web · Mobile</p>
-      <h1>Hi, I'm Gerardo.<br /><span class="grad">I make small, satisfying games.</span></h1>
-      <p class="lede">Bite-sized games that run in your browser and on your phone. Built in the open, one project at a time.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" id="playRandom" href="/TruckSort/">Play TruckSort</a>
-        <a class="btn btn-ghost" href="#projects">See projects</a>
+<body id="home">
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol viewBox="0 0 56 34" id="monogram"><path fill="currentColor" d="M4 9 12 1h21l-7 7H15l-5 5v10l4 4h9l-4 6H9l-6-6zm20 4h-9v6h6v3h3V13Zm3-2L37 1h16l-7 7h-7l-6 6v8l4 5h8v-7h-8v-7h15v15l-5 5H34l-8-8z"/></symbol>
+  <symbol viewBox="0 0 24 24" id="out"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol viewBox="0 0 24 24" id="book"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol viewBox="0 0 24 24" id="win"><path fill="currentColor" d="M2 3.9 10.4 2.7v8.4H2zm10 7.2V2.5L22 1V11.1zm-10 1.6h8.4v8.6L2 20.1zM12 21.5v-8.8h10V23z"/></symbol>
+  <symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3.5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="play"><path d="m6 3 14 9-14 9z" fill="currentColor"/></symbol>
+</svg>
+<header class="frame">
+  <a class="brand" href="#home"><svg><use href="#monogram"/></svg>Gerardo Grimaldi</a>
+  <nav>
+    <a href="#projects">Projects</a><a href="#workspace">Demo</a><a href="/games/">Games</a>
+    <a href="#profile">Profile</a>
+    <button data-library>Library <svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+  </nav>
+  <a class="gh" href="https://github.com/gerardogrimaldi">GitHub <svg><use href="#out"/></svg></a>
+</header>
+<main>
+  <section id="spot" class="frame" aria-label="Featured software">
+    <div class="intro" aria-live="polite">
+      <div class="over"><i></i> Featured project <span></span><b id="num">01 / 03</b></div>
+      <h1>Agent<span>Deck</span></h1>
+      <p id="summary">Run your terminals, coding agents and dev servers in one workspace per project.</p>
+      <div class="actions">
+        <a id="download" class="primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest"><svg><use href="#win"/></svg>Download for Windows</a>
+        <a id="manual" href="/agentdeck/manual/"><svg><use href="#book"/></svg>Manual</a>
       </div>
-    </section>
-
-    <!-- a little conveyor belt, a nod to TruckSort -->
-    <div class="belt" aria-hidden="true">
-      <div class="belt-track">
-        <div class="belt-run">
-          <i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="gap"></i>
-          <i class="c2"></i><i class="c2"></i><i class="gap"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i>
-          <i class="gap"></i><i class="gap"></i><i class="c4"></i><i class="c4"></i><i class="gap"></i>
-          <i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="gap"></i>
-          <i class="c6"></i><i class="gap"></i><i class="c6"></i><i class="c6"></i><i class="gap"></i><i class="gap"></i>
-        </div>
-        <div class="belt-run">
-          <i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="gap"></i>
-          <i class="c2"></i><i class="c2"></i><i class="gap"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i>
-          <i class="gap"></i><i class="gap"></i><i class="c4"></i><i class="c4"></i><i class="gap"></i>
-          <i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="gap"></i>
-          <i class="c6"></i><i class="gap"></i><i class="c6"></i><i class="c6"></i><i class="gap"></i><i class="gap"></i>
-        </div>
-        <div class="belt-run">
-          <i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="gap"></i>
-          <i class="c2"></i><i class="c2"></i><i class="gap"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i>
-          <i class="gap"></i><i class="gap"></i><i class="c4"></i><i class="c4"></i><i class="gap"></i>
-          <i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="gap"></i>
-          <i class="c6"></i><i class="gap"></i><i class="c6"></i><i class="c6"></i><i class="gap"></i><i class="gap"></i>
-        </div>
-        <div class="belt-run">
-          <i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="gap"></i>
-          <i class="c2"></i><i class="c2"></i><i class="gap"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i>
-          <i class="gap"></i><i class="gap"></i><i class="c4"></i><i class="c4"></i><i class="gap"></i>
-          <i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="c5"></i><i class="gap"></i>
-          <i class="c6"></i><i class="gap"></i><i class="c6"></i><i class="c6"></i><i class="gap"></i><i class="gap"></i>
-        </div>
-      </div>
+      <div id="stack" class="mono">Rust <i></i> CLI + MCP <i></i> MIT license</div>
     </div>
-
-    <section id="projects" class="projects">
-      <h2 class="section-title">Projects</h2>
-
-      <div class="grid">
-        <article class="card card-game">
-          <a class="shot" href="/TruckSort/" aria-label="Play TruckSort">
-            <span class="phone">
-              <img src="assets/trucksort.jpg" width="600" height="1200" alt="TruckSort level: a looping conveyor belt with trucks full of colored blocks parked beside it" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Playable now</span><span class="tag app">Installs as an app</span><span class="tag">Puzzle</span><span class="tag">Web</span></div>
-            <h3>TruckSort</h3>
-            <p>Trucks are loaded with scrambled colors. Tap a truck to send its top color onto the loop, then watch hundreds of mini cubes stream around the belt and drop into the right truck. Fill a truck with one color and it rolls out.</p>
-            <ul class="facts">
-              <li>Every level has its own track shape</li>
-              <li>Tracks that leave the screen and wrap around</li>
-              <li>Plays great on phones</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/TruckSort/">Play now</a>
-              <a class="btn btn-ghost" href="/games/trucksort/">How to play</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/MemoTiles/" aria-label="Play MemoTiles">
-            <span class="phone">
-              <img src="assets/memotiles.jpg" width="600" height="1200" alt="MemoTiles level: a grid of tiles, some flipped to show matched emoji pairs" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Playable now</span><span class="tag app">Installs as an app</span><span class="tag">Memory</span><span class="tag">Web</span></div>
-            <h3>MemoTiles</h3>
-            <p>The classic find-the-pairs game, with a twist every few levels. Flip tiles, remember where everything is, and clear the board in as few moves as you can.</p>
-            <ul class="facts">
-              <li>20 levels, up to 3 stars each</li>
-              <li>Lookalikes, shuffling tiles, triples, bombs and a clock</li>
-              <li>Plays great on phones</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/MemoTiles/">Play now</a>
-              <a class="btn btn-ghost" href="/games/memotiles/">How to play</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/SwarmDash/" aria-label="Play SwarmDash">
-            <span class="phone">
-              <img src="assets/swarmdash.jpg" width="600" height="1200" alt="SwarmDash: a little hero with a cape fights a werewolf boss in a graveyard, a red circle marks where it will pounce" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Playable now</span><span class="tag app">Installs as an app</span><span class="tag">Action</span><span class="tag">Web</span></div>
-            <h3>SwarmDash</h3>
-            <p>Touch and hold, and your hero runs toward your finger while the weapons fire by themselves. Grab gems, pick new powers, and survive 5 minutes of cute monster swarms in a graveyard.</p>
-            <ul class="facts">
-              <li>A new boss every minute</li>
-              <li>6 weapons and 6 powers to level up</li>
-              <li>Plays great on phones</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/SwarmDash/">Play now</a>
-              <a class="btn btn-ghost" href="/games/swarmdash/">How to play</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/PopWord/" aria-label="Play PopWord">
-            <span class="phone">
-              <img src="assets/popword.jpg" width="600" height="1200" alt="PopWord: a kid floats on colorful balloons under the moon above a word to guess and a keyboard" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Playable now</span><span class="tag app">Installs as an app</span><span class="tag">Words</span><span class="tag">English · Español</span></div>
-            <h3>PopWord</h3>
-            <p>Guess the word before your balloons pop! A little kid floats under the moon on six balloons, and every wrong letter pops one. Words start short and get longer every level.</p>
-            <ul class="facts">
-              <li>Play in English or Spanish</li>
-              <li>Levels, hints, about 250 words per language</li>
-              <li>Plays great on phones</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/PopWord/">Play now</a>
-              <a class="btn btn-ghost" href="/games/popword/">How to play</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/VoidSnack/" aria-label="Play VoidSnack">
-            <span class="phone">
-              <img src="assets/voidsnack.jpg" width="600" height="1200" alt="VoidSnack: a glowing hole in a 3D toy city with buses, cars, shops and trees around it" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Playable now</span><span class="tag app">Installs as an app</span><span class="tag">3D</span><span class="tag">Action</span></div>
-            <h3>VoidSnack</h3>
-            <p>Be the hole, eat the world. Drag to move and swallow anything smaller than you, from cones and berries all the way up to towers, barns and rockets. Race four hungry bot holes, or beat the clock.</p>
-            <ul class="facts">
-              <li>12 levels in 4 worlds: city, picnic, farm and moon</li>
-              <li>Races where bigger holes swallow smaller ones</li>
-              <li>Real 3D with soft shadows, right in the browser</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/VoidSnack/">Play now</a>
-              <a class="btn btn-ghost" href="/games/voidsnack/">How to play</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/TerraTrail/" aria-label="Play TerraTrail">
-            <span class="phone">
-              <img src="assets/terratrail.jpg" width="600" height="1200" alt="TerraTrail: a blue cat next to its land covered in paw prints on a 3D meadow island, with a sandy beach and turquoise water" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Playable now</span><span class="tag app">Installs as an app</span><span class="tag">3D</span><span class="tag">Territory</span></div>
-            <h3>TerraTrail</h3>
-            <p>Leave your land, draw a loop and come back home: everything inside turns your color. Just don't let anyone touch your trail while you're out. Every level is a real country, from Uruguay to the United States.</p>
-            <ul class="facts">
-              <li>10 countries, each bigger with more rivals</li>
-              <li>8 buddies to play as, from a cat to a paint pot</li>
-              <li>Made for phones: drag anywhere to steer</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/TerraTrail/">Play now</a>
-              <a class="btn btn-ghost" href="/games/terratrail/">How to play</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/KaboomPass/" aria-label="Play Kaboom Pass">
-            <span class="phone">
-              <img src="assets/kaboompass.jpg" width="600" height="1200" alt="Kaboom Pass: a grid of tiles with pink and blue paw prints and a sleepy pink bomb that just went off" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Playable now</span><span class="tag app">Installs as an app</span><span class="tag">2 players</span><span class="tag">Party</span></div>
-            <h3>Kaboom Pass</h3>
-            <p>Hide three bombs, then take turns guessing where it's safe to step. Both players pick a cell in secret and the picks are revealed together: a safe tile scores a point, the other player's bomb costs you a life.</p>
-            <ul class="facts">
-              <li>Pass the phone with a friend, or play the machine</li>
-              <li>A curtain screen keeps your bombs secret</li>
-              <li>English and Spanish</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/KaboomPass/">Play now</a>
-              <a class="btn btn-ghost" href="/games/kaboompass/">How to play</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/DolarHoy/" aria-label="Open Dólar Hoy">
-            <span class="phone">
-              <img src="assets/dolarhoy.jpg" width="600" height="1200" alt="Dólar Hoy: cards with the official, blue and MEP dollar buy and sell prices, daily change and gap" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Live</span><span class="tag">App</span><span class="tag">Español</span></div>
-            <h3>Dólar Hoy</h3>
-            <p>Every Argentine dollar rate in one place: oficial, blue, MEP, CCL, tarjeta, cripto and mayorista, with the daily change and the gap against the official rate. Fourth version of my Play Store app, rebuilt from scratch.</p>
-            <ul class="facts">
-              <li>Converter for pesos, dollars, euros and reales</li>
-              <li>Charts from 7 days to 5 years</li>
-              <li>Installs on your phone and works offline</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="/DolarHoy/">Open app</a>
-              <a class="btn btn-ghost" href="/dolar-hoy/guia/">Guía</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-game">
-          <a class="shot" href="/agentdeck/" aria-label="About AgentDeck">
-            <span class="desk">
-              <img src="assets/agentdeck.jpg" width="1200" height="582" alt="AgentDeck window: a sidebar of project spaces and cards for a database, an API server, a Claude Code agent and a console" loading="lazy" />
-            </span>
-          </a>
-          <div class="card-body">
-            <div class="tags"><span class="tag live">Live</span><span class="tag">Windows app</span><span class="tag">Linux (experimental)</span><span class="tag">Open source</span></div>
-            <h3>AgentDeck</h3>
-            <p>One window for the terminals, AI coding agents and dev servers of each project. I built it to replace a desktop full of launcher scripts: group everything into spaces, start it all with one click, and let an AI agent configure it for you.</p>
-            <ul class="facts">
-              <li>Terminals built into the window, with live status</li>
-              <li>Configured visually, from the command line or through MCP</li>
-              <li>Fully themeable, with automatic updates</li>
-            </ul>
-            <div class="card-cta">
-              <a class="btn btn-primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest" target="_blank" rel="noopener">Download</a>
-              <a class="btn btn-ghost" href="/agentdeck/">Read more</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card-next" aria-label="Next project, coming soon">
-          <div class="mystery" aria-hidden="true">
-            <span class="q">?</span>
-            <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
-          </div>
-          <div class="card-body">
-            <div class="tags"><span class="tag soon">Coming next</span></div>
-            <h3>Project #9</h3>
-            <p>Something new is in the workshop. Another small game, built for the web first and phones right after.</p>
-            <div class="progress" role="img" aria-label="Work in progress">
-              <span></span>
-            </div>
-            <p class="small">Follow along on <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a>.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="install" class="install">
-      <h2 class="section-title">Take the games with you</h2>
-      <p class="install-lead">Every game installs on your phone like an app: its own icon on your home screen, full screen, and it keeps working without internet. No store, no account.</p>
-      <div class="install-icons">
-          <a href="/TruckSort/"><img src="/TruckSort/icons/icon-192.png" width="96" height="96" alt="" loading="lazy" /><span>TruckSort</span></a>
-          <a href="/MemoTiles/"><img src="/MemoTiles/icons/icon-192.png" width="96" height="96" alt="" loading="lazy" /><span>MemoTiles</span></a>
-          <a href="/SwarmDash/"><img src="/SwarmDash/icons/icon-192.png" width="96" height="96" alt="" loading="lazy" /><span>SwarmDash</span></a>
-          <a href="/PopWord/"><img src="/PopWord/icons/icon-192.png" width="96" height="96" alt="" loading="lazy" /><span>PopWord</span></a>
-          <a href="/VoidSnack/"><img src="/VoidSnack/icons/icon-192.png" width="96" height="96" alt="" loading="lazy" /><span>VoidSnack</span></a>
-          <a href="/TerraTrail/"><img src="/TerraTrail/icons/icon-192.png" width="96" height="96" alt="" loading="lazy" /><span>TerraTrail</span></a>
-          <a href="/KaboomPass/"><img src="/KaboomPass/icons/icon-192.png" width="96" height="96" alt="" loading="lazy" /><span>Kaboom Pass</span></a>
-      </div>
-      <div class="install-steps">
-        <div class="step-card">
-          <h3>Android</h3>
-          <ol>
-            <li>Open a game in Chrome.</li>
-            <li>Tap <b>Install</b> on the banner at the top, or open the <b>⋮</b> menu and choose <b>Install app</b>.</li>
-          </ol>
+    <div id="visual">
+      <div id="stage" aria-hidden="true"></div>
+      <button id="motion" title="Pause motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button>
+    </div>
+  </section>
+  <div class="frame" id="projects">
+    <div class="rail" role="group" aria-label="Choose a featured project">
+      <button aria-pressed="true"><img src="/assets/icon-128.png" alt=""><span>AgentDeck<small>Developer workspace</small></span><b>01</b></button>
+      <button aria-pressed="false"><img src="/assets/disk.png" alt=""><span>Disk Deflator<small>Storage analyzer</small></span><b>02</b></button>
+      <button aria-pressed="false"><img src="/assets/dolar.png" alt=""><span>Dólar Hoy<small>Exchange rates</small></span><b>03</b></button>
+    </div>
+  </div>
+  <section class="frame simulator" id="workspace"><div class="over"><i></i> Interactive demo</div><div class="tour-head"><h2>Run a workspace</h2><a href="/agentdeck/">About AgentDeck ↗</a></div><div class="work" id="demo">
+        <div class="toolbar"><span class="spaceMark"><i data-icon="layers"></i>Website</span><span class="branch"><i data-icon="branch"></i> main</span>
+          <button id="replay" title="Replay the startup sequence"><i data-icon="repeat"></i>Replay</button>
+          <button id="power"></button>
         </div>
-        <div class="step-card">
-          <h3>iPhone and iPad</h3>
-          <ol>
-            <li>Open a game in Safari.</li>
-            <li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
-          </ol>
+        <div class="panes">
+          <article class="pane agent">
+            <div class="bar"><i data-icon="star"></i>Claude Code<button class="expand iconBtn" aria-label="Maximize Claude Code"><i data-icon="expand"></i></button></div>
+            <div class="term">
+              <div class="prompt"><b>›</b> Add a yearly plan to the pricing page</div>
+              <div class="step" data-delay="1"><span class="ok">●</span> Edited <b>src/plans.ts</b> <span class="ok">+3</span> <em>−1</em></div>
+              <div class="diff step" data-delay="2"><div>12  <em>−</em> export const monthly = 12</div><div>12  + export const plans = {</div><div>13  +   monthly: 12, yearly: 120</div><div>14  + }</div></div>
+              <div class="step" data-delay="4"><span class="ok">✓</span> All tests passed.</div>
+              <div class="caret step" data-delay="5">› <b></b></div>
+            </div>
+          </article>
+          <article class="pane server">
+            <div class="bar"><i data-icon="terminal"></i>Dev server<button class="expand iconBtn" aria-label="Maximize Dev server"><i data-icon="expand"></i></button></div>
+            <div class="term"><div class="cmd"><b>❯</b> npm run dev</div><div class="step" data-delay="1"><b class="purple">VITE</b> ready in <strong>186 ms</strong><br><span class="ok">➜</span> Local &nbsp;<span class="blue">http://localhost:5173/</span></div></div>
+          </article>
+          <article class="pane tests">
+            <div class="bar"><i data-icon="check"></i>Tests<button class="expand iconBtn" aria-label="Maximize Tests"><i data-icon="expand"></i></button></div>
+            <div class="term"><div class="cmd"><b>❯</b> npm test -- --watch</div><div class="step" data-delay="3"><span class="ok">✓</span> plans.test.ts <span class="muted">(6 tests)</span><br>Tests &nbsp; <strong class="ok">6 passed</strong> <span class="muted">(6)</span></div></div>
+          </article>
         </div>
+        <div class="foot"><span id="state" aria-live="polite"></span><span class="wave" aria-hidden="true"></span><span>Simulated workspace</span></div>
       </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p>© <span id="year">2026</span> Gerardo Grimaldi</p>
-    <p><a href="/about/">About</a> · <a href="/dolar-hoy/guia/">Guía del dólar</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a></p>
-  </footer>
-
-  <script>
-    // the big button up top plays a random game each visit
-    (function () {
-      var games = ['TruckSort', 'MemoTiles', 'SwarmDash', 'PopWord', 'VoidSnack', 'TerraTrail', 'KaboomPass'];
-      var g = games[Math.floor(Math.random() * games.length)];
-      var b = document.getElementById('playRandom');
-      if (!b) return;
-      b.href = '/' + g + '/';
-      b.textContent = 'Play ' + g;
-    })();
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // conveyor belt: add copies of the cube run until it covers the screen plus one run,
-    // then loop by exactly one run's width, so it never ends on any screen size
-    (function () {
-      var track = document.querySelector('.belt-track');
-      if (!track) return;
-      var proto = track.querySelector('.belt-run');
-      function fill() {
-        var run = proto.getBoundingClientRect().width;
-        if (!run) return;
-        var need = Math.ceil(window.innerWidth / run) + 2;
-        while (track.children.length < need) track.appendChild(proto.cloneNode(true));
-        track.style.setProperty('--run', run + 'px');
-        track.style.animationDuration = (run / 75) + 's'; // ~75 px per second
-        track.classList.add('js');
-      }
-      fill();
-      window.addEventListener('resize', fill);
-    })();
-  </script>
+      </section><section class="frame tour">
+    <div class="over"><i></i> Product tour</div>
+    <div class="tour-head"><h2>Inside AgentDeck</h2><a href="https://github.com/gerardogrimaldi/AgentDeck">Source code <svg><use href="#out"/></svg></a></div>
+    <div class="tour-grid">
+      <div class="features" role="group" aria-label="Explore AgentDeck views">
+        <button aria-pressed="true"><span>01</span>Project spaces<small>Launch a project’s servers, agents and shells together. Set the order and wait for each service to be ready.</small></button>
+        <button aria-pressed="false"><span>02</span>Terminals<small>Open a console beside an agent, search its output and return to your sessions after closing the window.</small></button>
+        <button aria-pressed="false"><span>03</span>Live themes<small>Preview your palette and change the type, spacing and corners as you work.</small></button>
+        <button aria-pressed="false"><span>04</span>Configuration<small>Set a working directory and startup commands for each pane. Automate the same setup through the CLI or MCP.</small></button>
+      </div>
+      <button class="screen" aria-label="Enlarge AgentDeck screenshot"><img src="/assets/1-overview.png" alt="AgentDeck project spaces"><span>⤢</span></button>
+    </div>
+  </section>
+  <section id="profile" class="frame">
+    <div><div class="over"><i></i> Developer profile</div><h2>Gerardo Grimaldi</h2><div class="mono">Buenos Aires, Argentina · <time></time> ART</div></div>
+    <div><p>I built AgentDeck after losing track of the scripts I used to start each project. Now I can see which server is ready and which agent needs me, all in one window.</p>
+      <p>I also build Windows utilities and web apps. Disk Deflator maps storage on your drives. Dólar Hoy tracks exchange rates in Argentina.</p>
+      <a href="https://github.com/gerardogrimaldi">Follow my work on GitHub <svg><use href="#out"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer class="frame"><a class="brand" href="#home"><svg><use href="#monogram"/></svg>Gerardo Grimaldi</a>
+  <div><strong>Software</strong><a href="/agentdeck/">AgentDeck</a><a href="https://github.com/gerardogrimaldi/disk-deflator">Disk Deflator</a><a href="/DolarHoy/">Dólar Hoy</a></div>
+  <div><strong>Documentation</strong><a href="/agentdeck/manual/">AgentDeck manual</a><a href="https://github.com/gerardogrimaldi/disk-deflator/blob/main/MANUAL.md">Disk Deflator manual</a><a href="/dolar-hoy/guia/">Guía del dólar</a></div>
+  <div><strong>Site</strong><a href="/games/">Games</a><button data-library>Library</button><a href="/privacy/">Privacy policy</a><a href="/dolar-hoy/terminos/">Dólar Hoy terms</a></div>
+</footer>
+<dialog id="zoom"><button aria-label="Close image">×</button><img alt=""></dialog>
 </body>
 </html>

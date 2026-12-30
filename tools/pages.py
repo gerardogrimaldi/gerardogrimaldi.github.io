@@ -24,35 +24,17 @@ HEAD = """<!doctype html>
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:image" content="{SITE}/assets/{image}" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v={CSS_V}" />
-  <!-- Google AdSense -->
-  <meta name="google-adsense-account" content="ca-pub-9034277405854547" />
+  <link rel="stylesheet" href="/assets/flux.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/library.js"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034277405854547" crossorigin="anonymous"></script>
-</head>
-<body>
-  <header class="top">
-    <a class="brand" href="/" aria-label="Gerardo Grimaldi, home">
-      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="brand-name">Gerardo Grimaldi</span>
-    </a>
-    <nav class="nav">
-      <a href="/#projects">Projects</a>
-      <a href="/about/">About</a>
-    </nav>
-  </header>
+</head><body>
 """
-
-FOOT = """
-  <footer class="foot">
-    <p>© 2026 Gerardo Grimaldi</p>
-    <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a></p>
-  </footer>
-</body>
-</html>
-"""
+from pathlib import Path
+home = Path("index.html").read_text(encoding="utf8")
+navigation = home[home.index("<svg width"):home.index("<main>")]
+HEAD += navigation.replace('href="#','href="/#').replace('use href="/#','use href="#')
+FOOT = home[home.index("<footer"):home.index("<dialog")].replace('href="#home"', 'href="/#home"') + "</body></html>"
 
 GAMES = [
     {
@@ -164,48 +146,10 @@ GAMES = [
     },
 ]
 
-PAGE_CSS = """
-  <style>
-    .article { max-width: 780px; margin: 0 auto; padding: 28px 20px 56px; line-height: 1.7; }
-    .article h1 { font-family: Fredoka, system-ui, sans-serif; font-size: clamp(34px, 7vw, 52px); line-height: 1.1; margin: 6px 0 10px; }
-    .article h2 { font-family: Fredoka, system-ui, sans-serif; font-size: 24px; margin: 32px 0 8px; }
-    .article p, .article li { color: var(--muted); font-size: 17px; }
-    .article strong { color: var(--text); }
-    .article .lead { font-size: 20px; color: var(--text); }
-    .article ol, .article ul { padding-left: 22px; }
-    .article li { margin: 6px 0; }
-    .article a { color: var(--text); }
-    .article a.btn { text-decoration: none; }
-    .article a.btn-primary { color: #1b1640; }
-    .article .crumbs { font-size: 14px; color: var(--muted); }
-    .article .crumbs a { color: var(--muted); }
-    .article .shot-wide { display: flex; gap: 20px; align-items: center; margin: 22px 0; }
-    .article .shot-wide > div { flex: 1; min-width: 0; }
-    .article .shot-wide img { width: 220px; max-width: 42vw; height: auto; aspect-ratio: 1 / 2; object-fit: cover; border-radius: 26px; border: 6px solid #2a2d55; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
-    .article .shot-wide .facts { margin: 0; }
-    .article .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 8px; }
-    .article .rate { border-left: 4px solid var(--c, #4cc38a); padding: 2px 0 2px 14px; margin: 18px 0; }
-    .article .rate h3 { font-family: Fredoka, system-ui, sans-serif; font-size: 20px; margin: 0; color: var(--text); }
-    .article .updated { font-size: 14px; color: var(--muted); }
-    .article code { font-family: Consolas, ui-monospace, monospace; font-size: .92em; background: #23264a; color: var(--text); padding: 1px 6px; border-radius: 6px; }
-    .article pre { background: #1d2040; border: 1px solid #34386a; border-radius: 12px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
-    .article pre code { background: none; padding: 0; font-size: 14px; }
-    .article table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
-    .article th, .article td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #34386a; color: var(--muted); vertical-align: top; }
-    .article th { color: var(--text); }
-    .article .toc { columns: 2; column-gap: 28px; padding-left: 20px; }
-    .article .toc li { margin: 3px 0; break-inside: avoid; }
-    .article h2 .anchor { opacity: 0; text-decoration: none; margin-left: 8px; font-size: .7em; }
-    .article h2:hover .anchor { opacity: .6; }
-    @media (max-width: 600px) { .article .toc { columns: 1; } }
-  </style>
-"""
-
-
 def page(path, title, desc, image, body, lang="en"):
     url = SITE + path
     out = HEAD.format(lang=lang, title=html.escape(title), desc=html.escape(desc), url=url, image=image, SITE=SITE, CSS_V=CSS_V)
-    out = out.replace("</head>", PAGE_CSS + "</head>")
+
     out += body + FOOT
     folder = path.strip("/")
     os.makedirs(folder, exist_ok=True)
@@ -223,7 +167,7 @@ for g in GAMES:
     others = " · ".join(f'<a href="/games/{o["slug"]}/">{o["name"]}</a>' for o in GAMES if o is not g)
     body = f"""
   <main class="article">
-    <p class="crumbs"><a href="/">Home</a> › <a href="/#projects">Games</a> › {g["name"]}</p>
+    <p class="crumbs"><a href="/">Home</a> › <a href="/games/">Games</a> › {g["name"]}</p>
     <h1>{g["name"]}</h1>
     <p class="lead">{html.escape(g["tagline"])}</p>
     <div class="shot-wide">
@@ -458,27 +402,8 @@ body = f"""
   </main>"""
 urls.append(page("/agentdeck/manual/", "AgentDeck manual — spaces, tabs, consoles, inbox, tasks and shortcuts", "How to use AgentDeck: spaces and panes, tabs, the built-in consoles, the inbox, git worktree tasks, keeping consoles running, keyboard shortcuts, settings and the command line.", "agentdeck.jpg", body))
 
-# ---- About ----
-games_list = "".join(f'<li><a href="/games/{g["slug"]}/"><strong>{g["name"]}</strong></a>: {html.escape(g["tagline"])}</li>' for g in GAMES)
-body = f"""
-  <main class="article">
-    <p class="crumbs"><a href="/">Home</a> › About</p>
-    <h1>Hi, I'm Gerardo.</h1>
-    <p class="lead">I'm a software developer from Argentina, and this is where I put the things I make for fun: small games you can play in a couple of minutes, and the odd useful app.</p>
-    <p>I like games that feel good to touch. The kind where you tap something and a hundred little cubes go tumbling, or a balloon pops, or a whole building falls into a hole. Everything here runs in your browser, works on your phone, and doesn't ask you to download anything or create an account. You open it and you play.</p>
-    <h2>What's here so far</h2>
-    <ul>{games_list}
-      <li><a href="/DolarHoy/"><strong>Dólar Hoy</strong></a>: every Argentine dollar rate in one place, with a converter and charts. I first released it on Google Play back in 2020, and this is the fourth version, rebuilt from scratch. If the names confuse you, I wrote <a href="/dolar-hoy/guia/">a quick guide in Spanish</a>.</li>
-      <li><a href="/agentdeck/"><strong>AgentDeck</strong></a>: a Windows app that keeps the terminals, AI coding agents and dev servers of each project in one window.</li>
-    </ul>
-    <h2>How I make them</h2>
-    <p>Mostly TypeScript and plain web technology. The 2D games draw on a canvas, and VoidSnack and TerraTrail use Three.js to get real 3D in the browser. One thing I enjoy doing: for most games I write a little computer player that plays every level by itself. It's how I check that every level can actually be beaten, and how I decide how many moves or seconds earn you three stars. All the code is public on <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a>, so you can see exactly how everything works.</p>
-    <h2>About the ads</h2>
-    <p>Some pages show ads from Google. They help keep everything free. I keep them out of the games themselves so they never get in the way while you're playing, and the games don't collect anything about you: your progress stays on your own device. The details are in the <a href="/privacy/">privacy policy</a>.</p>
-    <h2>Say hi</h2>
-    <p>If you find a bug, have an idea for a game, or just want to say a level was too hard, you can find me on <a href="https://github.com/gerardogrimaldi" target="_blank" rel="noopener">GitHub</a>. I'd love to hear it.</p>
-  </main>"""
-urls.append(page("/about/", "About — Gerardo Grimaldi", "Gerardo Grimaldi, a software developer from Argentina who builds small, satisfying web games and useful apps.", "trucksort.jpg", body))
+# Profile and arcade are maintained directly in HTML.
+urls.extend([SITE + "/about/", SITE + "/games/"])
 
 # ---- sitemap ----
 all_urls = [SITE + "/", *urls, SITE + "/privacy/", *(SITE + g["path"] for g in GAMES), SITE + "/DolarHoy/"]

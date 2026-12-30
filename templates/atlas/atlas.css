@@ -1,0 +1,66 @@
+*{box-sizing:border-box} :root{--paper:#f5f3ec;--red:#f03915;--ink:#191916;--faint:#c7c5bb;scroll-behavior:smooth}
+body{color:var(--ink);background:var(--paper);font:500 16px/1.4 Arial,sans-serif;width:min(90%,1540px);margin:auto}
+h1,h2,h3,p,figure{margin:0}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;border:none;padding:0;background:none}
+a:hover,button:hover{color:var(--red)}
+button:focus-visible,a:focus-visible{outline:2px dashed currentColor;outline-offset:3px}
+.sprites{position:absolute;width:0;height:0}
+a svg,button svg{fill:none;stroke:currentColor;stroke-width:1.8;width:1.1em;height:1.1em}
+header,nav,.logo,.github,.cta,.cta a,.specs,.edition,figcaption,figcaption button,.inline,article a,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:24px 0;border-bottom:1.5px solid}
+.logo{font-size:clamp(17px,1.55vw,24px);font-weight:bold;letter-spacing:-.055em;gap:12px}
+.logo svg{width:2.5em;height:1.5em;color:var(--red)}
+nav,.github,footer{font-size:14px;font-weight:600;letter-spacing:-.02em}
+nav{gap:3vw}nav button span{color:var(--red);font-size:18px;margin-left:2px}
+.github,.inline,article a{gap:7px;font-weight:600}
+.mono,figcaption{font:500 clamp(11px,.91vw,15px)/1.2 Consolas,monospace;text-transform:uppercase;letter-spacing:.04em}
+.hero{display:grid;grid-template-columns:43% 57%;align-items:center;padding:clamp(22px,3vw,55px) 0}
+.edition{gap:12px}.edition i,.section-label i{width:.85em;height:.85em;background:var(--red)}.edition span{color:#89877e}
+h1{margin:clamp(18px,2.3vw,39px) 0 clamp(16px,1.8vw,28px);line-height:0}
+h1 svg{width:100%;fill:var(--ink)}
+p{font-size:clamp(16px,1.38vw,23px);max-width:38ch;text-wrap:pretty;letter-spacing:-.03em}
+p a{border-bottom:1px solid}
+.cta{margin-top:clamp(20px,2.2vw,36px);gap:10px}
+.cta a{font-size:clamp(14px,1.05vw,17px);font-weight:bold;gap:10px;padding:1em 1.5em;border:1px solid var(--ink);transition:.22s}
+.cta .solid,#views button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cta a:hover,.screen span,dialog button{background:var(--red);border-color:var(--red);color:white}
+figure{position:relative}
+#machine{margin:-1% -2% 0 -2%}#machine svg{width:100%;display:block;overflow:visible}
+figcaption{position:absolute;bottom:1%;right:0;align-items:stretch}
+figcaption button{font-weight:bold;gap:7px;padding:10px;border:1px solid var(--faint);background:var(--paper);text-transform:uppercase}
+#pause{border-left:none;min-width:3em;justify-content:center}
+.specs{justify-content:space-between;padding:16px 0;border-block:1.5px solid}
+.specs b{color:var(--red);font-weight:500;margin-right:1em}.specs i{height:26px;width:11%;background:repeating-linear-gradient(to right,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 7px,currentColor 7px 11px,transparent 11px 14px,currentColor 14px 15px,transparent 15px 18px)}
+section[id]{padding:clamp(48px,6vw,105px) 0;border-bottom:1px solid}
+.section-label{display:flex;gap:10px;align-items:center; margin:0 0 3vw}.section-label b{margin-left:auto}
+.tour-inner,.bio{display:grid;grid-template-columns:40% 57%;gap:3%;align-items:center}
+h2{font-size:clamp(48px,5.8vw,107px);line-height:.92;letter-spacing:-.08em}
+h2 span{color:var(--red)}
+#views{margin:2em 0 1.4em;display:flex;gap:5px;flex-wrap:wrap}
+#views button{padding:.55em .8em;font-size:clamp(13px,1vw,16px);border:1px solid var(--faint)}
+.inline{margin-top:1.5em;width:max-content;border-bottom:1px solid;padding:4px 0}
+.screen{position:relative;cursor:zoom-in}.screen img,dialog img{width:100%;display:block}.screen span,dialog button{position:absolute;right:0;top:0;width:39px;height:39px;font:25px/39px Arial}
+dialog{width:95vw;max-width:166vh;padding:0;border:none}dialog::backdrop{background:#0c0d0ddb}
+article{display:grid;grid-template-columns:6% 35% 39% 20%;align-items:center;padding:30px 0;border-top:1px solid var(--faint)}
+article img{width:min(52px,80%)}article h3{font-size:clamp(26px,3vw,52px);letter-spacing:-.05em}article a{justify-self:end}
+.bio p{max-width:43ch;font-size:clamp(20px,1.8vw,30px)}
+footer{border:none;gap:3vw;flex-wrap:wrap}footer .logo{font-size:14px;letter-spacing:-.02em;margin-right:auto}
+.pane{transition:transform .8s cubic-bezier(.6,.03,.31,1)}.pane>g{animation:float 4.8s ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes float{50%{transform:translateY(-10px)}}
+#machine .joins{transition:opacity .45s}
+.folded .pane.front{transform:translateY(115px)}.folded .pane.mid{transform:translateY(3px)}.folded .pane.base{transform:translateY(-109px)}
+.folded .joins{opacity:0}.folded .pane>g{animation:none}
+.meter{animation:meter 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes meter{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1.5)}}
+.turn{transform-origin:center;transform-box:fill-box;animation:rotation 13s linear infinite}
+@keyframes rotation{to{transform:rotate(360deg)}}
+.stream{stroke-dasharray:5 80;animation:flow 2.3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-170}}
+.pulse{animation:blink .95s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+#machine.paused *{animation-play-state:paused}
+@media(max-width:1000px){.hero{padding:38px 0}.cta a{padding:13px 16px}.edition{gap:8px}nav{gap:19px}#views button{padding:.5em}.mono{letter-spacing:0}.specs b{margin-right:5px}}
+@media(max-width:780px){nav a:first-child,.github,.specs i{display:none}body{width:91%}.hero,.tour-inner,.bio{grid-template-columns:1fr;gap:35px}.hero{padding:32px 0 20px;gap:12px}.copy{width:min(100%,520px)}#machine{margin:0 -3%}.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}article{grid-template-columns:50px 1fr auto;row-gap:12px}article p{grid-row:2;grid-column:2/4}article a{font-size:14px}footer .logo{width:100%;margin-bottom:12px}.section-label{margin-bottom:32px}header{padding:18px 0}nav{font-size:13px;gap:14px}.logo{gap:7px}.logo svg{width:2em}}
+@media(max-width:500px){header{flex-wrap:wrap;row-gap:16px}nav{order:1;width:100%;justify-content:space-between}.github,nav a:first-child{display:flex}.cta a{justify-content:center;flex-grow:1}.mono{font-size:11px}figcaption button{padding:7px}.specs{margin-top:12px}}
+@media(max-width:355px){.cta a{font-size:12px;padding:10px}.edition{font-size:10px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.pane{transition:none}}

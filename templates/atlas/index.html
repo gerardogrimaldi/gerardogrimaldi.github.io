@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<meta name="robots" content="noindex">
+<title>03 Atlas · Gerardo Grimaldi</title>
+<link rel="icon" href="../assets/icon-128.png">
+<link rel="stylesheet" href="atlas.css">
+<script src="atlas.js" defer></script>
+<script src="../library.js" defer></script>
+</head>
+<body id="top">
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="ext" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4H16V16"/></symbol>
+<symbol id="book" viewBox="0 0 20 20"><path d="M10 5Q6 2 1 4V17Q5 15 10 18Q15 15 19 17V4Q14 2 10 5V18"/></symbol>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M10 1V14M4 8L10 14 16 8M2 18H18"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M1 7L12 1 23 7 12 13ZM1 12L12 18 23 12M1 17L12 23 23 17"/></symbol>
+<symbol id="gg" viewBox="0 0 64 36"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M0 0H32L25 9H10V27H21L23 24H13L19 15H35V36H0ZM36 0H64V9H42L29 26H26V14ZM47 15H64V36H38V24L44 17V27H55V23H47Z"/></symbol>
+</svg>
+<header>
+  <a class="logo" href="#top"><svg><use href="#gg"/></svg>Gerardo Grimaldi</a>
+  <nav><a href="#tour">AgentDeck</a><a href="#projects">Projects</a><a href="#profile">Profile</a><button data-library>Library <span>+</span></button></nav>
+  <a class="github" href="https://github.com/gerardogrimaldi">GitHub <svg><use href="#ext"/></svg></a>
+</header>
+<main>
+  <section class="hero">
+    <div class="copy">
+      <div class="mono edition"><i></i> Featured software <span>/</span> Windows x64</div>
+      <h1 aria-label="AgentDeck">
+        <svg aria-hidden="true" fill-rule="evenodd" viewBox="0 0 480 254">
+          <path d="M0 122L29 0H68L96 122H66L62 98H32L28 122ZM37 74H58L48 19Z"/>
+          <path d="M183 44H155V37Q155 22 141 22Q126 22 126 39V84Q126 101 141 101T157 83V78H139V55H184V122H164L162 111Q154 124 135 124Q97 124 97 83V41Q97 0 141 0Q183 0 183 39Z"/>
+          <path d="M193 0H270V24H222V48H264V72H222V98H271V122H193Z"/>
+          <path d="M280 0H310L339 67V0H366V122H336L307 55V122H280Z"/>
+          <path d="M374 0H464V25H434V122H405V25H374Z"/>
+          <g fill="var(--red)" transform="translate(1 132)">
+           <path d="M0 0H44Q87 0 87 42V80Q87 122 44 122H0ZM29 24V98H42Q58 98 58 79V43Q58 24 42 24Z"/>
+           <path d="M96 0H173V24H125V48H167V72H125V98H174V122H96Z"/>
+           <path d="M268 49H239V38Q239 22 225 22Q210 22 210 40V82Q210 100 225 100Q239 100 239 84V72H268V81Q268 122 225 122Q181 122 181 81V41Q181 0 225 0Q268 0 268 41Z"/>
+           <path d="M277 0H306V50L336 0H369L333 54L371 122H337L314 78L306 90V122H277Z"/>
+           <g transform="translate(411 34)"><circle r="33" fill="none" stroke="currentColor" stroke-width="5"/><path d="M-17-2H17M0-19V15M-12-14 12 10M12-14-12 10" stroke="currentColor" stroke-width="5"/></g>
+          </g>
+        </svg>
+      </h1>
+      <p>Run your terminals, AI coding agents and dev servers in one Windows workspace. Built in Rust by <a href="#profile">Gerardo Grimaldi</a>.</p>
+      <div class="cta">
+        <a class="solid" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest"><svg><use href="#arrow"/></svg>Download</a>
+        <a href="https://gerardogrimaldi.com/agentdeck/manual/"><svg><use href="#book"/></svg>Read manual</a>
+      </div>
+    </div>
+    <figure>
+      <div id="machine" role="img" aria-label="Exploded diagram of a terminal, AI agents and development server layers"></div>
+      <figcaption><button id="fold" aria-pressed="false"><svg><use href="#stack"/></svg><span>Assemble</span></button><button id="pause" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 20 20"><path d="M6 3V17M14 3V17" stroke-width="4"/></svg></button></figcaption>
+    </figure>
+  </section>
+  <aside class="specs mono">
+    <span><b>01</b> Native Rust</span><span><b>02</b> Git worktrees</span><span><b>03</b> CLI + MCP</span><span><b>04</b> TOML config</span><i></i>
+  </aside>
+  <section id="tour">
+    <div class="section-label mono"><i></i> A closer look <b>/ 01</b></div>
+    <div class="tour-inner">
+      <div>
+        <h2>Inside<br>AgentDeck<span>.</span></h2>
+        <div id="views" aria-label="AgentDeck screenshots">
+          <button aria-pressed="true">Spaces</button><button aria-pressed="false">Console</button><button aria-pressed="false">Themes</button><button aria-pressed="false">Editor</button>
+        </div>
+        <p id="explain" aria-live="polite"></p>
+        <a class="inline" href="https://github.com/gerardogrimaldi/AgentDeck">View source <svg><use href="#ext"/></svg></a>
+      </div>
+      <button class="screen" aria-label="Enlarge screenshot"><img src="../assets/1-overview.png" alt="AgentDeck spaces"><span>+</span></button>
+    </div>
+  </section>
+  <section id="projects">
+    <div class="section-label mono"><i></i> Other projects <b>/ 02</b></div>
+    <article><img src="../assets/disk.png" alt=""><h3>Disk Deflator</h3><p>Track disk usage, find large files and inspect locked files on Windows.</p><a href="https://github.com/gerardogrimaldi/disk-deflator">GitHub <svg><use href="#ext"/></svg></a></article>
+    <article><img src="../assets/dolar.png" alt=""><h3>Dólar Hoy</h3><p>Compare Argentine dollar rates, convert amounts and explore historical charts.</p><a href="https://gerardogrimaldi.com/DolarHoy/">Open app <svg><use href="#ext"/></svg></a></article>
+  </section>
+  <section id="profile">
+    <div class="section-label mono"><i></i> Developer profile <b>/ 03</b></div>
+    <div class="bio"><h2>Gerardo<br>Grimaldi<span>.</span></h2><div><p>I build desktop tools and web apps. AgentDeck started with the pile of scripts I used to launch projects. I wanted one window where I could start everything in order, see which services were ready and pick up where I left off.</p><a class="inline" href="https://github.com/gerardogrimaldi">GitHub profile <svg><use href="#ext"/></svg></a></div></div>
+  </section>
+</main>
+<footer><a class="logo" href="#top"><svg><use href="#gg"/></svg>Back to top ↑</a><a href="https://gerardogrimaldi.com/agentdeck/manual/">Manual</a><button data-library>Library +</button><a href="https://gerardogrimaldi.com/privacy/">Privacy</a><a href="https://gerardogrimaldi.com/dolar-hoy/terminos/">Dólar Hoy terms</a></footer>
+<dialog><form method="dialog"><button aria-label="Close enlarged image">×</button></form><img alt=""></dialog>
+</body></html>

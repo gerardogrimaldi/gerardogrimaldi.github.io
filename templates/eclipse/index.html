@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 Eclipse · Gerardo Grimaldi</title>
+  <meta name="description" content="AgentDeck, Disk Deflator and Dólar Hoy by Gerardo Grimaldi, a software developer based in Argentina.">
+  <meta name="theme-color" content="#070614">
+  <link rel="icon" href="../assets/icon-128.png">
+  <link rel="stylesheet" href="eclipse.css">
+  <script defer src="eclipse.js"></script>
+  <script defer src="../library.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <linearGradient id="dawn" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ffc697"/><stop offset=".4" stop-color="#fa94c9"/><stop offset="1" stop-color="#9979ff"/></linearGradient>
+  <symbol id="moon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="url(#dawn)"/><path d="M8 33Q32 23 40 14A17 17 0 0 1 8 33" fill="#0c091a"/><ellipse cx="24" cy="24" rx="24" ry="6" transform="rotate(-31 24 24)" fill="none" stroke="#ffdfcf" stroke-width="1.6"/><circle cx="23.8" cy="24" r="15.8" fill="none" stroke="url(#dawn)" stroke-width="1.3"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="manual" viewBox="0 0 24 24"><path d="M12 21c-3-2-6-3-10-2V4c4-1 7 0 10 2 3-2 6-3 10-2v15c-4-1-7 0-10 2V6"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></symbol>
+  <symbol id="boxes" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c5 0-2-7 5-7 7 0 4-11-5-11Z"/><path d="M7 13h.2M9 8h.2m5-1h.2" stroke-width="3"/></symbol>
+  <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+  <symbol id="win" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 1h8.25v8.25H1zm9.75 0H19v8.25h-8.25zM1 10.75h8.25V19H1zm9.75 0H19V19h-8.25z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</defs></svg>
+<header>
+  <a href="#top" class="brand"><svg><use href="#moon"/></svg>Gerardo Grimaldi</a>
+  <nav id="nav"><a href="#showcase">AgentDeck</a><a href="#projects">Projects</a><a href="#profile">Profile</a><button data-library>Library<svg><use href="#manual"/></svg></button></nav>
+  <a class="github" href="https://github.com/gerardogrimaldi">GitHub <svg><use href="#external"/></svg></a>
+  <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><svg><path d="M3 8h18M3 16h18"/></svg></button>
+</header>
+<main id="top">
+  <section class="intro" aria-label="AgentDeck">
+    <div class="sky" aria-hidden="true">
+      <canvas id="atmosphere"></canvas><canvas id="stars"></canvas>
+      <div class="radiance"></div>
+    </div>
+    <div class="headline">
+      <div class="kicker"><img src="../assets/icon-128.png" alt="">Featured project</div>
+      <h1>AgentDeck</h1>
+      <p>Bring your terminals, coding agents and dev servers<br class="wide"> into one workspace for each project.</p>
+      <div class="actions">
+        <a class="pill primary" href="https://github.com/gerardogrimaldi/AgentDeck/releases/latest"><svg><use href="#win"/></svg>Download for Windows</a>
+        <a class="pill secondary" href="https://gerardogrimaldi.com/agentdeck/manual/"><svg><use href="#manual"/></svg>Read the manual</a>
+      </div>
+    </div>
+    <div class="showcase" id="showcase">
+      <div class="viewer">
+        <div class="controls">
+          <div class="signals" aria-hidden="true"><b></b><b></b><b></b></div>
+          <div id="slides" aria-label="AgentDeck previews" role="group">
+            <button aria-pressed="true"><svg><use href="#terminal"/></svg>Terminal</button>
+            <button aria-pressed="false"><svg><use href="#boxes"/></svg>Spaces</button>
+            <button aria-pressed="false"><svg><use href="#palette"/></svg>Themes</button>
+            <button aria-pressed="false"><svg><use href="#adjust"/></svg>Editor</button>
+          </div>
+          <div class="tools">
+            <button id="pause" aria-label="Pause slideshow"><svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12"/></svg></button>
+            <button data-zoom aria-label="Expand screenshot"><svg><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <button class="screen" data-zoom aria-label="View full screenshot">
+          <img src="../assets/2-console.png" alt="AgentDeck terminal">
+          <img src="../assets/1-overview.png" alt="AgentDeck space overview" hidden>
+          <img src="../assets/3-themes.png" alt="AgentDeck theme settings" hidden>
+          <img src="../assets/4-editor.png" alt="AgentDeck visual editor" hidden>
+        </button>
+      </div>
+      <div class="caption"><span id="frame">01 / 04</span><p id="story">Keep Claude Code, Codex and shell sessions together in your project.</p><a href="https://github.com/gerardogrimaldi/AgentDeck">View source <svg><use href="#external"/></svg></a></div>
+    </div>
+  </section>
+  <section class="details width" aria-label="Inside AgentDeck">
+    <div><span>01 / Processes</span><h3>Start in order.</h3><p>Wait for a port or a line of output before the next process starts. Restart a failed server automatically.</p></div>
+    <div><span>02 / Tasks</span><h3>Work in parallel.</h3><p>Give each agent its own Git worktree. Review changes, merge a branch or open a pull request from its task menu.</p></div>
+    <div><span>03 / CLI + MCP</span><h3>Script your setup.</h3><p>Configure spaces from the command line or let an agent start a pane and read its output over MCP.</p></div>
+  </section>
+  <section id="projects" class="width">
+    <div class="caption-title">Project index</div>
+    <h2>More software.</h2>
+    <article>
+      <img src="../assets/disk.png" alt=""><h3>Disk Deflator<small>Blood · Windows</small></h3>
+      <p>Find large files, compare folders and track storage changes across drives.</p>
+      <div><a href="https://github.com/gerardogrimaldi/disk-deflator/blob/main/MANUAL.md">Manual</a><a href="https://github.com/gerardogrimaldi/disk-deflator">GitHub <svg><use href="#external"/></svg></a></div>
+    </article>
+    <article>
+      <img src="../assets/dolar.png" alt=""><h3>Dólar Hoy<small>Web · Argentina</small></h3>
+      <p>Compare Argentine dollar rates, convert an amount and track changes on a chart.</p>
+      <div><a href="https://gerardogrimaldi.com/dolar-hoy/guia/" lang="es">Guía</a><a href="https://gerardogrimaldi.com/DolarHoy/">Open app <svg><use href="#external"/></svg></a></div>
+    </article>
+  </section>
+  <section id="profile" class="width">
+    <div><div class="caption-title">Developer profile</div><h2>Gerardo Grimaldi</h2></div>
+    <div><p>I’m a software developer from Argentina. I built AgentDeck to replace the launcher scripts I kept writing for each project. My work spans Rust desktop tools, local automation and TypeScript apps for the web.</p><a href="https://github.com/gerardogrimaldi">Find me on GitHub <svg><use href="#external"/></svg></a></div>
+  </section>
+</main>
+<footer class="width"><a class="brand" href="#top"><svg><use href="#moon"/></svg>Gerardo Grimaldi</a><button data-library>Library</button><a href="https://gerardogrimaldi.com/agentdeck/manual/">Manual</a><a href="https://gerardogrimaldi.com/privacy/">Privacy</a><a href="https://gerardogrimaldi.com/dolar-hoy/terminos/">Dólar Hoy terms</a></footer>
+<dialog id="expanded" aria-label="AgentDeck screenshot"><button aria-label="Close full screenshot"><svg><use href="#close"/></svg></button><img src="../assets/2-console.png" alt="AgentDeck terminal"></dialog>
+</body>
+</html>
