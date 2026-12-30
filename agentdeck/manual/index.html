@@ -113,7 +113,9 @@
     <p>line to reset); AgentDeck remembers where you left it. To hide the section, switch off <em>Show the space's agents, MCP servers and skills in the sidebar</em> in Settings → Consoles.</p>
     <h2 id="tabs">Tabs<a class="anchor" href="#tabs" aria-label="Link to this section">#</a></h2>
     <ul>
-    <li>Every running pane has a <strong>tab</strong>. Click to show it, <strong>×</strong> or a <strong>middle click</strong> to close it (a running program gets Ctrl+C first, an agent a second one a moment later; until it ends, the tab says <em>closing…</em> with a spinner and its console is greyed out; after the pane's stop timeout, 10 seconds unless set, it is closed anyway. A plain terminal tab closes at once). <strong>Drag</strong> a tab to reorder it, or drop it on the console to show two side by side.</li>
+    <li>Every running pane has a <strong>tab</strong>. Click to show it, <strong>×</strong> or a <strong>middle click</strong> to close it (a running program gets Ctrl+C first, an agent a second one a moment later; until it ends, the tab says <em>closing…</em> with a spinner and its console is greyed out; after the pane's stop timeout, 10 seconds unless set, it is closed anyway. A plain terminal tab closes at once). <strong>Drag</strong> a tab to reorder it, or drop it on the console to show two side by side (<em>Split view</em>, below).</li>
+    <li><strong>A pane's icon</strong> follows what it runs; <code>⋯</code> → <em>Edit pane</em> → <em>Icon</em> picks another (or <code>agentdeck set web/tests icon=check</code>).</li>
+    <li><strong>Split view</strong> shows up to four consoles of a space together: drop a tab on a side of the console in front, or use <code>⋯</code> → <em>Split right with</em> / <em>Split down with</em>. Each has a bar with its logo and name and a button that shows it alone (and brings the split back). <strong>Drag</strong> a console by that bar onto a side of another to move it. <strong>Drag</strong> a divider to give one side more room; double-click it to even them out.</li>
     <li><strong>Ctrl+Tab / Ctrl+Shift+Tab</strong> go to the next / previous tab; <strong>Ctrl+Shift+PageUp / PageDown</strong> move the tab you are on.</li>
     <li><strong>Too many tabs?</strong> The ones that don't fit fade out at the edge with a count (<em>‹ 3</em>, <em>5 ›</em>). Scroll the tabs with the <strong>mouse wheel</strong>, or click the count.</li>
     <li><strong>On an agent's tab</strong> a small spinner means it is working; a check means it finished (orange until you look). An orange dot means it needs you.</li>
@@ -252,6 +254,7 @@ agentdeck machine test &lt;id&gt; | sessions &lt;id&gt; | open &lt;id&gt; [--att
 agentdeck agent list | install &lt;agent&gt; | login &lt;agent&gt;
 agentdeck tools list &lt;space&gt; | off &lt;space&gt; &lt;name&gt; | on &lt;space&gt; &lt;name&gt; | copy &lt;space&gt; &lt;skill&gt; &lt;folder&gt;
 agentdeck git-account list | set &lt;name&gt; email=… | rm &lt;name&gt; | use &lt;name&gt; &lt;space&gt;
+agentdeck split &lt;space&gt; claude=60 server,tests [--widths 60,40] | split &lt;space&gt; --off
 agentdeck restart &lt;space&gt;/&lt;pane&gt;      agentdeck popout &lt;space&gt;/&lt;pane&gt;      agentdeck usage</code></pre>
     <p>Installing and signing in from an agent happen in the AgentDeck window, where you watch and type any password yourself.</p>
     <h2 id="agents-driving-agents">Agents driving agents<a class="anchor" href="#agents-driving-agents" aria-label="Link to this section">#</a></h2>
