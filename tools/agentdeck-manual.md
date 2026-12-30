@@ -121,6 +121,22 @@ What differs from Windows:
   Ollama models on this PC, newest first; add one as a pane in one click and it resumes in
   its folder.
 
+**Agents, MCP servers and skills.** At the bottom of the sidebar, for the selected space: its
+agents and how each is doing (working, idle, needs you; click one to go there), and the MCP
+servers and skills they are set up with, grouped by where they come from. It reads the files
+Claude Code and Codex read, names only, and shows what an agent *can* use, not what it is using
+at that moment.
+- **Find** one with the small magnifier at the end of the *In this space* line (Esc closes it). The ones used most in the last 30 days come first, with how
+  often; a server waiting for a login says *sign in*.
+- **Click a skill** to type it (`/name`) in the space's Claude console: add your request and press
+  Enter yourself. A server that needs a login types `/mcp` the same way.
+- **Right-click** to switch one off (or on) for the project, copy a skill to your other Claude
+  login, or open its folder. Switching off writes the project's `.claude/settings.local.json`,
+  so it holds for every agent started in that folder, from the next start. A single claude.ai
+  connector or plugin server is switched in Claude's own `/mcp` screen. Drag the line above it to give it, or the spaces, more room (double-click the
+line to reset); AgentDeck remembers where you left it. To hide the section, switch off *Show the
+space's agents, MCP servers and skills in the sidebar* in Settings → Consoles.
+
 ## Tabs
 
 - Every running pane has a **tab**. Click to show it, **×** or a **middle click** to close it (a running program
