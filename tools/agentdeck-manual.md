@@ -47,6 +47,24 @@ What differs from Windows:
 - On Wayland desktops there's no show/hide hotkey, and AgentDeck runs through XWayland.
 - On GNOME, the tray icon needs the AppIndicator extension.
 
+## Setting up your agents
+
+On a PC with no coding agent, AgentDeck opens **Set up your agents** the first time it starts. It
+is also in the gear menu, in Diagnostics, and opens when you start a pane whose agent isn't
+installed (a pane that runs over SSH, in WSL or in Docker uses the agent installed there). It offers Claude Code, Codex CLI, Antigravity CLI, GitHub Copilot CLI, OpenCode,
+Gemini CLI and Ollama (local models).
+
+- **Install** runs a command the maker documents (shown under the name) in a console inside the
+  card. Where there is more than one way (the maker's installer, winget, npm, Homebrew), pick it
+  from the list; only the ones your PC can run are listed. When it ends, AgentDeck restarts, and
+  your consoles keep running. If you are editing something then, it waits for you to press
+  **Restart now**. If the install failed, the card comes back and says so.
+- **Sign in** lists the ways in: your account, API billing, a device code, or another account for
+  a work and personal login. You sign in yourself; AgentDeck never sees your password.
+
+Antigravity, Gemini, Copilot and OpenCode panes are made as custom agents (their program as the
+pane's command).
+
 ## Spaces and panes
 
 - **The sidebar** lists your spaces. Click one to open it; drag to reorder; right-click for
@@ -88,11 +106,26 @@ What differs from Windows:
   **SSH**, a **WSL** Linux, or a running **Docker** container (its programs run inside it
   with `docker exec`; start the container first). *Discover → SSH / WSL / Docker* lists
   them, ready to add.
+- **Machines.** The small screen beside *Spaces +* (or **Ctrl+K**, *Machines…*) keeps the other
+  computers you connect to: a VPS, a box at home. *Add machine*: pick a host from your ssh config
+  or type `user@host`, and optionally a name, port, key file and start folder. No passwords are
+  saved; ssh signs in as it does in a terminal. *Test* tries it without asking you anything.
+  - **Terminal** opens a console there, in a space named after the machine (also
+    *Ctrl+K → Terminal on …*).
+  - **Sessions** lists what already runs in `tmux` there, and **Attach** opens one of them. When
+    that session ends, its console ends: nothing new is started in its place.
+  - **Keep consoles running there** puts its consoles in `tmux`, so a dropped connection loses
+    the link, not the work (next entry).
+  - A new host or a password: open a terminal and answer ssh there; *Test* and *Sessions* never
+    ask, so they need a key or an ssh agent.
+  - **Edit** changes every pane on the machine. **Remove** only forgets it: its panes keep their
+    connection, and what runs on the server keeps running.
 - **SSH panes that survive a dropped connection.** For an SSH pane, *Survive drops* runs it inside
   `tmux` on the server (tmux must be installed there). If the connection drops, a laptop sleeps or
   the Wi-Fi changes, the program keeps running on the server and AgentDeck reconnects by itself and
   attaches to the same session (it keeps trying for as long as it takes; `⋯` on the card or Stop
-  ends it). Ending the program on the server ends the pane. Scrollback is tmux's (Ctrl+B then `[`).
+  ends it). Stop and closing its tab only disconnect: the program carries on there, and no Ctrl+C
+  is sent to it. Ending the program on the server ends the pane. Scrollback is tmux's (Ctrl+B then `[`).
   From the command line: `agentdeck set web/box remote.persist=true`. While it is reconnecting
   (port forwards too) its card and the bottom bar say **reconnecting** in yellow, its tab's dot
   turns yellow and its space in the sidebar gets a yellow ring, until the connection has held for
@@ -179,6 +212,11 @@ a page or test the app they are building, and drive them like a person (read, cl
 pictures, the console and the network), also while you look at another tab.
 
 ## Consoles
+
+A console that can't be used just now says so. It is grayed, its middle says what is happening
+(with a spinner while AgentDeck reconnects it or starts it again), and a bar at the bottom shows
+the problem, with **Restart** (or **Start** for a server) and **Close** (**Cancel** while it is
+restarting). Its tab shows a spinner or a dot, with the icon faded.
 
 - **Copy and paste.** Select with the mouse; **Ctrl+C** copies the selection (with nothing
   selected it stops the program, as usual). **Ctrl+V** pastes; right-click pastes too.
