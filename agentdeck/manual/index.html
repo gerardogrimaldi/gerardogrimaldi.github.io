@@ -271,6 +271,14 @@ agentdeck manual [topic]       this manual in the terminal
 agentdeck phone pair | list | revoke &lt;id&gt;   the phone page: pair a phone with a QR code
 agentdeck phone status | restart            whether the page answers; start it again</code></pre>
     <p>Full reference: <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/AI-INTERFACE.md" target="_blank" rel="noopener">AI-INTERFACE.md</a>, <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/CONFIG.md" target="_blank" rel="noopener">CONFIG.md</a>, <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/STARTUP.md" target="_blank" rel="noopener">STARTUP.md</a>, <a href="https://github.com/gerardogrimaldi/AgentDeck/blob/main/docs/THEMING.md" target="_blank" rel="noopener">THEMING.md</a>.</p>
+    <p>Everything the window does is also a command, so an agent can do it too (through the MCP server's <code>agentdeck</code> tool):</p>
+    <pre><code>agentdeck machine list | hosts | add &lt;id&gt; user@host [--keep true] | set &lt;id&gt; … | rm &lt;id&gt;
+agentdeck machine test &lt;id&gt; | sessions &lt;id&gt; | open &lt;id&gt; [--attach &lt;tmux session&gt;]
+agentdeck agent list | install &lt;agent&gt; | login &lt;agent&gt;
+agentdeck tools list &lt;space&gt; | off &lt;space&gt; &lt;name&gt; | on &lt;space&gt; &lt;name&gt; | copy &lt;space&gt; &lt;skill&gt; &lt;folder&gt;
+agentdeck git-account list | set &lt;name&gt; email=… | rm &lt;name&gt; | use &lt;name&gt; &lt;space&gt;
+agentdeck restart &lt;space&gt;/&lt;pane&gt;      agentdeck popout &lt;space&gt;/&lt;pane&gt;      agentdeck usage</code></pre>
+    <p>Installing and signing in from an agent happen in the AgentDeck window, where you watch and type any password yourself.</p>
     <h2 id="agents-driving-agents">Agents driving agents<a class="anchor" href="#agents-driving-agents" aria-label="Link to this section">#</a></h2>
     <p>An agent in one console can hand work to another and read the answer, with or without the window open:</p>
     <pre><code>agentdeck console start web/review --prompt &quot;review src/api.rs; say DONE when finished&quot;
