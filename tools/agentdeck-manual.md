@@ -13,7 +13,7 @@ It describes AgentDeck on Windows. There is also an experimental Linux version: 
 1. **Make a space.** Click **+** next to *Spaces* in the sidebar. Give it a name, the
    project's folder and a color.
 2. **Add panes.** A pane is one program: a shell, an agent (Claude Code, Codex, Claude with
-   an Ollama model) or a server such as `npm run dev`. In the space, click **+** at the end of the tabs. **New pane…** (first) opens the full form, which begins with a **Start from** list (Claude Code, Terminal, SSH, Codex, Dev server and your own entries) that fills it in for you. **Temporary terminal** opens a shell in the space's folder and **Temporary browser** a web page: neither is saved, and both are gone once closed. Under *New agent* are the agents installed on this PC (Claude Code, Codex, Gemini CLI, Aider and others): a click makes a pane and starts it. Then the **SSH** box (type `user@host`, or a name from your ssh config, and press Enter or *Connect*). **Settings → The + menu** adds your own after them: a name, what it makes (a terminal, Claude Code, Codex, a command, or an SSH machine), an icon, and the command or machine. They are `[[settings.quick_add]]` in the config (see CONFIG.md). An empty space also offers one-click starts on its page.
+   an Ollama model) or a server such as `npm run dev`. In the space, click **+** at the end of the tabs. **New pane…** (first) opens the full form, which begins with a **Start from** list (Claude Code, Terminal, SSH, Codex, Dev server and your own entries) that fills it in for you. **Temporary terminal** opens a shell in the space's folder and **Temporary browser** a web page: neither is saved, and both are gone once closed. Under *New agent* are the agents installed on this PC (Claude Code, Codex, Gemini CLI, Aider and others): a click makes a pane and starts it, and **own copy** beside it opens **New task** with that agent picked (see *Tasks*). Then the **SSH** box (type `user@host`, or a name from your ssh config, and press Enter or *Connect*). **Settings → The + menu** adds your own after them: a name, what it makes (a terminal, Claude Code, Codex, a command, or an SSH machine), an icon, and the command or machine. They are `[[settings.quick_add]]` in the config (see CONFIG.md). An empty space also offers start cards on its page (Claude Code, Codex, Shell, Dev server): each opens the form already filled in.
 3. **Start it.** **Start** at the top of the space starts every pane in order; **▶** on a
    pane's card starts just that one. Each running pane gets a tab with its console.
 4. **Come back to it.** Spaces and panes are saved in `Documents\AgentDeck\agentdeck.toml`,
@@ -78,8 +78,11 @@ pane's command).
 
 ## Spaces and panes
 
-- **The sidebar** lists your spaces. Click one to open it; drag to reorder; right-click for
-  *Edit space*, *Duplicate*, *New task…* and more. A number beside a space is how many of
+- **In a narrow window** the sidebar folds to a strip by itself. The button at the top (or Ctrl+B)
+  opens it over the content; picking something, Esc or a click elsewhere closes it again.
+- **The sidebar** lists your spaces. Click one to open it; drag to reorder; right-click one for
+  *New task…* (and to hide or show its tasks). Its **⋯**, at the top of the space, has *Edit
+  space*, *+ Add pane*, *New task…* and what starts on its own. A number beside a space is how many of
   its panes are running; an orange dot means one of them needs you.
 - **Git at a glance.** When a space's folder is a git repo, its header shows the branch and
   the work not committed yet (`main · 3 changed +40 −2`); the sidebar's tooltip says it too.
@@ -98,7 +101,8 @@ pane's command).
 - **AI accounts.** **Settings → AI accounts…** lists every Claude and Codex login of this PC
   with who is signed in (the email only) and which panes run on it now: this PC's own login, the
   `.claude-…` and `.codex-…` folders of your home folder, and the folders your panes set.
-  **Save name** makes one an account ("work", "personal"); **Sign in** opens a terminal to log
+  **Save name** makes one an account ("work", "personal"; kept in lowercase, spaces
+  as `-`); **Sign in** opens a terminal to log
   in (in Claude, type `/login`); **Add and sign in** makes a new login; **Remove** takes it out
   of AgentDeck and leaves its folder. The first time AgentDeck finds logins without a name, it
   asks what to call each one, **This PC's login** too. It looks in the usual folders, the
@@ -116,8 +120,10 @@ pane's command).
   different account for a running agent, AgentDeck asks to restart it: **Keep the conversation**
   (Claude: it is copied to the new account, which then sees all of it; Claude itself then asks,
   and you choose **Copy to … and continue**) or **Start a new one**.
-  **Git name, email, SSH key and GitHub login folder** make every commit and push from the space
-  come from that identity (the key file and the `gh` login stay where they are; nothing secret is
+  **Git account** says who the space commits and pushes as. **This PC's git** (the default, shown
+  with the email it commits with here) follows your own git settings; below it are your saved
+  accounts, **Custom…** (type the name, email, SSH key and GitHub login folder) and **Git
+  accounts…**. With an account or a custom one, every commit and push from the space come from that identity (the key file and the `gh` login stay where they are; nothing secret is
   saved in the config). A task (worktree) of the space uses the same ones. Panes over SSH, WSL or
   Docker don't get them. **Open config folder**, at the bottom of Settings, shows where the config
   and logs are. **Git accounts…** opens the ones that commit and push. The space header and the
@@ -353,6 +359,8 @@ In a narrow window the account goes first, then the cost chip, then the PC's CPU
   hover the line to see the files (modified, new, deleted). AgentDeck finds the repos by itself:
   the space's folder if it is a repo, every repo one level under a projects folder, and the repo of
   each pane's folder. It looks again every few seconds.
+  A card leaves the line out when its repo is the space's own folder: the branch and changes are
+  already at the top of the page.
 - **The board** (Ctrl+Shift+B, or "Board" in Ctrl+K; Settings → Consoles can make the inbox button open it instead of the list) shows
   every open console as a card in the column of what it needs from you: **Needs you**, **Working**
   and **Done** (quiet or ended; an ended one that failed says so in red). It lists agents only by
@@ -364,9 +372,8 @@ In a narrow window the account goes first, then the cost chip, then the PC's CPU
   one to start it). Cards stays the default.
 - **The Git view of a space.** On its Overview, **View: Git** shows the space's repository. A
   space that works in several (its folder holds many projects, or its panes are in different
-  repos) shows a chip per repo with its branch and how many files changed: the one open first,
-  then the ones with changes; past six, *+N more* lists the rest. A start most names share is
-  left out of the chips (the tooltip has the full name).
+  repos) has a drop-down of them all, each with its branch and how many files changed, the ones
+  with changes first. A start most names share is left out (the tooltip has the full name).
   For the repo open:
   - **Who it acts as:** the name and email on its commits, what it pushes with (its GitHub login,
     SSH key, or this PC's own), and each agent pane's account; a warning when the repository
@@ -387,12 +394,19 @@ In a narrow window the account goes first, then the cost chip, then the PC's CPU
     resolved*, and commit. *Open in editor* opens the file as it is, at its first conflict.
     *Simple* picks per conflict from the markers in the file instead.
   - **History:** the commits of every branch with a graph; click one for its files and their diffs.
+    In a narrow window the commit opens under the list (*Close* gives the list its height back),
+    and Changes and Compare stack the same way when narrower still.
     *Lanes: Compact* gives lanes as they free up (narrow); *Per branch* keeps one lane per branch for
     its whole life, main far left and develop next (steadier with git-flow); *VS Code* draws it as
     VS Code does: lanes move left as others end and keep their colour, the checked out branch in
     its own.
   - **Stash:** put your changes aside (new files too) and *Pop*, *Apply* or *Drop* them later.
-- **Git accounts.** Your accounts on the left, the picked one's form on the right: its name, the
+  - **Compare:** what one branch adds to another, e.g. your branch to *main* (the one it starts
+    with; pick either side). It says how many commits each is ahead, lists the files changed since
+    the two parted with their lines added and removed, and shows the diff of the one you click.
+    Only commits count: nothing is checked out or changed.
+- **Git accounts.** Your accounts on the left, the picked one's form on the right: its name, its
+  icon (Person, Work, Home, Star or Heart, also shown in *Edit space*), the
   name and email for commits, how it pushes (this PC's login, *Sign in…* to GitHub in a terminal
   for this account only, or an SSH key file), and a box for each space that uses it. With a
   sign-in or a key, **Push** on the Git view and `git push` in the space's consoles both go out as
@@ -420,7 +434,8 @@ In a narrow window the account goes first, then the cost chip, then the PC's CPU
 A **task** gives an agent its own copy of the repo on its own branch, so two agents never
 edit the same files.
 
-1. Right-click a space (or use its **⋯**) → **New task…**. A task belongs to **one git
+1. In the space, **+** at the end of the tabs → **own copy** beside an agent. Or right-click the
+   space (or use its **⋯**) → **New task…**, or **Ctrl+K** → *New task in …*. A task belongs to **one git
    repository**. AgentDeck finds the repos of the space by itself (its folder if it is one, the
    repos one level under a projects folder, the folder of each pane); with several, the dialog
    has a **Repository** list. Two repos can each have a task of the same name: they show as
@@ -431,7 +446,8 @@ edit the same files.
    starts the agent there.
 3. The task sits **under its space** in the sidebar with its branch, the lines changed
    (`+4 −1`) and what its agent is doing. Double-click the space to hide or show its tasks.
-4. **Right-click the task** to *Open in editor*, *Merge into its branch…*, *Push and open
+4. **Open the task** and its header has **Review** (the Git view on its folder: the changes not
+   committed yet and the history), **Merge…** and **Discard…**. **Right-click the task** to *Open in editor*, *Merge into its branch…*, *Push and open
    a PR…*, open a *New console in this task*, or discard it. Merging and discarding ask
    first; a merge with uncommitted work or conflicts changes nothing.
 
@@ -458,7 +474,8 @@ edit the same files.
   terminal you run it in (Windows Terminal, PowerShell, cmd): it redraws the screen, shows what the
   console prints and sends what you type, resizing with the terminal. **Ctrl+\** lets go (the
   terminal comes back as it was), and the console keeps running. Only one viewer has a console at a
-  time: the AgentDeck window lets go while you are in and takes it back by itself when you let go (if
+  time: the AgentDeck window lets go while you are in (its tab says *In another terminal*) and takes
+  it back by itself when you let go (if
   the window or another terminal takes it, you are told and dropped). It needs the AgentDeck
   console process to be running, which it is while AgentDeck is open.
 
@@ -548,7 +565,8 @@ serves a small web page, and the phone opens it in its browser.
   The small handle above the keys hides the letters (and shows them again): more of the console,
   with the digits, arrows and ⏎ still there for answering a menu.
   Above the phone's keyboard: Esc, Tab, ~ | / -, the arrows, a sticky Ctrl (tap it, then a letter)
-  and the digits. The keyboard key at the right opens a panel in its place, with F1–F10,
+  and the digits. The ⌨ key at the right switches to the phone's own keyboard (and back).
+  **Fn**, beside the space bar, opens a panel above the letters, with F1–F10,
   brackets and symbols, Home, End, PgUp, PgDn, Ins and Del, and **picture or screenshot…**:
   pick one on the phone and it is pasted into the console, as Ctrl+V with a picture does on the
   PC (for Claude Code). It is made at most 2000 pixels a side, put on this PC's clipboard (what
@@ -603,6 +621,8 @@ serves a small web page, and the phone opens it in its browser.
   starts again, and a Claude pane picks up its session.
 - **Revoke a phone** in Settings → Phone, or `agentdeck phone revoke <id>` (`phone list` shows
   the ids). Ten wrong tries from one address lock it out for ten minutes.
+
+From an open console, the phone's Back button or swipe returns to the list, like the ‹ arrow.
 
 ## Moving around
 
@@ -675,8 +695,9 @@ file it is `[settings.shortcuts]` (only the ones you change), or from the comman
   and templates in a folder that OneDrive, Dropbox or git syncs; the state of the console process and
   the phone page, the logs and the backups stay on each PC. Details in [CONFIG.md](CONFIG.md); write
   folders as `~\code\api` or `%PROJECTS%\api` so they fit every PC.
-- **When something is wrong:** *Doctor* (in Ctrl+K) checks the programs your panes need,
-  their folders and recent errors; *Open logs* shows what ran and how it ended.
+- **When something is wrong:** *Diagnostics* (in Ctrl+K, or `agentdeck doctor`) checks the
+  programs your panes need, their folders and recent errors; its *Open logs* button shows what ran
+  and how it ended.
 
 ## Command line
 
@@ -775,7 +796,7 @@ Use Theme > Desktop and images to set local backgrounds and icons, or try [Alpin
 
 ## Layouts
 
-Open the gear menu and choose Layouts to install or switch [layout packages](LAYOUT-PACKAGES.md). Choose default to return to the standard desktop.
+Open the gear menu and choose Theme: **Layout** switches between [layout packages](LAYOUT-PACKAGES.md) and **Install layout…** adds one. An active package also has a Layouts menu at the top; choose default there to return to the standard desktop. While a form or the theme editor is open, the window shows the standard desktop.
 
 In a package layout, open Machines to manage configured SSH, Docker and WSL sessions. A package composer requires review before sending terminal input. See the [layout runtime notes](LAYOUT-PACKAGES.md#compatibility-boundary) for details.
 
