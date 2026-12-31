@@ -13,12 +13,18 @@
   <meta property="og:title" content="AgentDeck manual — spaces, tabs, consoles, inbox, tasks and shortcuts" />
   <meta property="og:description" content="How to use AgentDeck: spaces and panes, tabs, the built-in consoles, the inbox, git worktree tasks, keeping consoles running, keyboard shortcuts, settings and the command line." />
   <meta property="og:image" content="https://gerardogrimaldi.com/assets/agentdeck.jpg" />
-  <link rel="stylesheet" href="/assets/flux.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/library.js"></script>
+
+
+
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9034277405854547" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034277405854547" crossorigin="anonymous"></script>
-</head><body>
-<svg width="0" height="0" class="defs" aria-hidden="true">
+
+
+<link rel="stylesheet" href="/assets/flux.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/library.js"></script></head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
   <symbol viewBox="0 0 56 34" id="monogram"><path fill="currentColor" d="M4 9 12 1h21l-7 7H15l-5 5v10l4 4h9l-4 6H9l-6-6zm20 4h-9v6h6v3h3V13Zm3-2L37 1h16l-7 7h-7l-6 6v8l4 5h8v-7h-8v-7h15v15l-5 5H34l-8-8z"/></symbol>
   <symbol viewBox="0 0 24 24" id="out"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol viewBox="0 0 24 24" id="book"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
@@ -35,6 +41,7 @@
   </nav>
   <a class="gh" href="https://github.com/gerardogrimaldi">GitHub <svg><use href="#out"/></svg></a>
 </header>
+
 
   <main class="article">
     <p class="crumbs"><a href="/">Home</a> › <a href="/agentdeck/">AgentDeck</a> › Manual</p>
@@ -278,9 +285,12 @@ agentdeck console list</code></pre>
     <h2 id="machine-monitoring-in-layout-packages">Machine monitoring in layout packages<a class="anchor" href="#machine-monitoring-in-layout-packages" aria-label="Link to this section">#</a></h2>
     <p>Open Machines and enable telemetry for a configured target. This makes periodic connections even when its panes are stopped. Disable it there to stop probing. Panes with matching connection settings share readings. Local metrics cover the computer and system drive.</p>
     <p>The normal interval is five seconds. Samples expire after ten seconds. Linux SSH and WSL targets need sh, awk, df and procfs. SSH requires an already trusted host and noninteractive authentication. WSL can start the selected distribution and reports its Linux environment. Docker needs a running Linux container with cgroup v2, sh, awk, cut, sleep and df. Docker CPU is relative to the configured quota. Memory includes cgroup cache. Unlimited CPU or memory limits yield unavailable metrics. Remote disk figures refer to the filesystem at /, which may be shared.</p>
-  </main><footer class="frame"><a class="brand" href="/#home"><svg><use href="#monogram"/></svg>Gerardo Grimaldi</a>
+  </main>
+  <footer class="frame"><a class="brand" href="/#home"><svg><use href="#monogram"/></svg>Gerardo Grimaldi</a>
   <div><strong>Software</strong><a href="/agentdeck/">AgentDeck</a><a href="https://github.com/gerardogrimaldi/disk-deflator">Disk Deflator</a><a href="/DolarHoy/">Dólar Hoy</a></div>
   <div><strong>Documentation</strong><a href="/agentdeck/manual/">AgentDeck manual</a><a href="https://github.com/gerardogrimaldi/disk-deflator/blob/main/MANUAL.md">Disk Deflator manual</a><a href="/dolar-hoy/guia/">Guía del dólar</a></div>
   <div><strong>Site</strong><a href="/games/">Games</a><button data-library>Library</button><a href="/privacy/">Privacy policy</a><a href="/dolar-hoy/terminos/">Dólar Hoy terms</a></div>
 </footer>
-</body></html>
+
+</body>
+</html>
